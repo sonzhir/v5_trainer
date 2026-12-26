@@ -23,7 +23,7 @@
   --blue-bg: rgba(59, 130, 246, 0.15);
   --accent: #f8fafc;
   --accent-text: #0b0f19;
-  --nav-bg: rgba(19, 26, 41, 0.92);
+  --nav-bg: rgba(19, 26, 41, 0.94);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 body.light {
@@ -44,7 +44,7 @@ body.light {
   --blue-bg: rgba(37, 99, 235, 0.12);
   --accent: #0f172a;
   --accent-text: #ffffff;
-  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.95);
   --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
 }
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -63,14 +63,14 @@ html, body {
 
 .app-shell {
   width: 100%; max-width: 640px; margin: 0 auto;
-  min-height: 100vh; padding: 14px 16px calc(84px + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh; padding: 14px 16px calc(86px + env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; gap: 14px;
 }
 
 /* Header */
 .top-header {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 4px 2px 6px;
+  padding: 2px 2px 6px;
 }
 .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .brand-sub { font-size: 12px; color: var(--muted); }
@@ -82,7 +82,7 @@ html, body {
 }
 .icon-btn:hover { background: var(--card-2); border-color: var(--border-hi); }
 
-/* Buttons & Inputs */
+/* Controls */
 button, input, select { font-family: inherit; color: inherit; }
 .btn {
   min-height: 44px; padding: 10px 16px; border-radius: 12px;
@@ -97,10 +97,10 @@ button, input, select { font-family: inherit; color: inherit; }
 .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
 .btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-.btn-emerald-soft { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16,185,129,0.35); }
-.btn-amber-soft { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.38); }
-.btn-rose-soft { background: var(--rose-bg); color: var(--rose); border-color: rgba(239,68,68,0.35); }
-.btn-blue-soft { background: var(--blue-bg); color: var(--blue); border-color: rgba(59,130,246,0.35); }
+.btn-amber-soft { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.38); }
+.btn-rose-soft { background: var(--rose-bg); color: var(--rose); border-color: rgba(239, 68, 68, 0.38); }
+.btn-rose { background: var(--rose); color: #fff; border-color: var(--rose); }
+.btn-blue-soft { background: var(--blue-bg); color: var(--blue); border-color: rgba(59, 130, 246, 0.38); }
 
 input[type=text], select {
   width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
@@ -110,7 +110,7 @@ input[type=text], select {
 input[type=text]:focus, select:focus { border-color: var(--blue); }
 select option { background: var(--card); color: var(--text); }
 
-/* Cards & Grids */
+/* Layout */
 .card {
   background: var(--card); border: 1px solid var(--border);
   border-radius: 16px; padding: 16px;
@@ -120,10 +120,8 @@ select option { background: var(--card); color: var(--text); }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 520px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* Badges & Pills */
+/* Pills */
 .pill {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 600;
@@ -134,7 +132,7 @@ select option { background: var(--card); color: var(--text); }
 .pill-rose { background: var(--rose-bg); color: var(--rose); }
 .pill-blue { background: var(--blue-bg); color: var(--blue); }
 
-/* Quick Start Cards */
+/* Quick & Subject Cards */
 .quick-card {
   width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border);
   border-radius: 16px; padding: 14px 16px; cursor: pointer;
@@ -146,8 +144,6 @@ select option { background: var(--card); color: var(--text); }
   width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; font-size: 20px;
 }
-
-/* Subject Grid Tiles */
 .subj-tile {
   text-align: left; background: var(--card); border: 1px solid var(--border);
   border-radius: 14px; padding: 13px; min-height: 82px; cursor: pointer;
@@ -158,7 +154,7 @@ select option { background: var(--card); color: var(--text); }
 .subj-tile:disabled { opacity: 0.4; cursor: not-allowed; }
 .subj-name { font-size: 14px; font-weight: 600; line-height: 1.25; }
 
-/* Session UI */
+/* Session Elements */
 .guide-bar {
   height: 5px; width: 100%; background: var(--card-2); border-radius: 99px;
   overflow: hidden; margin-bottom: 14px;
@@ -180,9 +176,9 @@ select option { background: var(--card); color: var(--text); }
   border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border);
   background: var(--card-2); margin-top: 10px;
 }
-.box-ans { border-color: rgba(16,185,129,0.35); background: var(--emerald-bg); }
-.box-hint { border-color: rgba(245,158,11,0.35); background: var(--amber-bg); }
-.box-hw { border-color: rgba(59,130,246,0.45); background: var(--blue-bg); }
+.box-ans { border-color: rgba(16, 185, 129, 0.35); background: var(--emerald-bg); }
+.box-hint { border-color: rgba(245, 158, 11, 0.35); background: var(--amber-bg); }
+.box-hw { border-color: rgba(59, 130, 246, 0.45); background: var(--blue-bg); }
 
 /* Blitz Dots */
 .dots { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 12px; }
@@ -196,7 +192,7 @@ select option { background: var(--card); color: var(--text); }
 .dot-num.skip { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
 .dot-num.miss { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
 
-/* Filter Cards */
+/* Filter Options */
 .filter-opt {
   min-height: 48px; padding: 11px 14px; border-radius: 12px;
   border: 1px solid var(--border); background: var(--card-2);
@@ -208,16 +204,27 @@ select option { background: var(--card); color: var(--text); }
 .filter-opt.res-bad { border-color: var(--rose); background: var(--rose-bg); }
 .filter-opt.res-miss { border-color: var(--amber); background: var(--amber-bg); }
 
-/* Stats Bars */
+/* Stats */
 .stat-metric {
   background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-  padding: 12px; display: flex; flex-direction: column; gap: 4px;
+  padding: 14px; display: flex; flex-direction: column; gap: 4px;
 }
-.stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.stat-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .prog-track { height: 6px; width: 100%; background: var(--card-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
-.prog-bar { height: 100%; border-radius: 99px; }
+.prog-bar { height: 100%; border-radius: 99px; transition: width 0.25s; }
 
-/* Bottom Navigation */
+/* Radio Segmented */
+.seg {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+}
+.seg-btn {
+  min-height: 36px; border: none; border-radius: 8px; background: transparent;
+  color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.seg-btn.active { background: var(--card-2); color: var(--text); }
+
+/* Bottom Nav */
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
   background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -242,7 +249,7 @@ select option { background: var(--card); color: var(--text); }
   display: flex; align-items: center; justify-content: center;
 }
 
-/* Bottom Sheet Modal */
+/* Bottom Sheet */
 .sheet-bg {
   display: none; position: fixed; inset: 0; z-index: 80;
   background: rgba(0, 0, 0, 0.62); align-items: flex-end; justify-content: center;
@@ -259,22 +266,6 @@ select option { background: var(--card); color: var(--text); }
   .sheet { border-radius: 20px; }
 }
 .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--border-hi); margin: 0 auto 14px; }
-
-/* Toggle Switch */
-.switch-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 44px; cursor: pointer;
-}
-.switch {
-  width: 44px; height: 26px; border-radius: 99px; background: var(--card-2);
-  border: 1px solid var(--border-hi); position: relative; flex-shrink: 0; transition: background 0.15s;
-}
-.switch::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-  border-radius: 50%; background: var(--muted); transition: transform 0.15s, background 0.15s;
-}
-.switch.on { background: var(--emerald-bg); border-color: var(--emerald); }
-.switch.on::after { transform: translateX(18px); background: var(--emerald); }
 
 /* Toast */
 #toast {
@@ -321,24 +312,34 @@ select option { background: var(--card); color: var(--text); }
   'use strict';
 
   /* =====================================================================
-   * 1. CONSTANTS, STORAGE & DETERMINISTIC HASH
+   * 1. CONSTANTS & HELPERS
    * ===================================================================== */
-  const LS_USER = 'vp_solo_user_v1';
-  const LS_CUSTOM_DB = 'vp_solo_custom_db_v1';
-  const CORE_SUBJECTS = [
+  const LS_USER = 'vp_solo_user_v2';
+  const LS_CUSTOM_DB = 'vp_solo_custom_db_v2';
+
+  const SUBJECTS_LIST = [
     'История', 'География', 'Литература', 'Русский язык', 'Биология',
-    'Математика', 'Физика', 'Химия', 'Искусство', 'Краеведение Бурятии'
+    'Математика', 'Физика', 'Химия', 'Искусство', 'Краеведение Бурятии',
+    'Финансовая грамотность', 'Бурятская культура'
   ];
-  const SPECIAL_TOPICS = ['Финансовая грамотность', 'Бурятская культура', 'Брейн-ринг'];
-  const ALL_TOPICS = [...CORE_SUBJECTS, ...SPECIAL_TOPICS];
 
   const $ = id => document.getElementById(id);
   const sGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const sSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const sRem = k => { try { localStorage.removeItem(k); } catch (e) {} };
 
-  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const nk = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\([^)]*\)/g, '').replace(/[^a-zа-я0-9]+/gi, ' ').trim();
+  const esc = s => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const nk = s => String(s || '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-zа-я0-9]+/gi, ' ')
+    .trim();
 
   function hashId(prefix, str) {
     const s = nk(str);
@@ -351,7 +352,8 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function normSubj(raw) {
-    const s = String(raw || '').trim(), l = s.toLowerCase();
+    const s = String(raw || '').trim();
+    const l = s.toLowerCase();
     if (l.startsWith('истор')) return 'История';
     if (l.startsWith('геогр')) return 'География';
     if (l.startsWith('литер')) return 'Литература';
@@ -364,22 +366,33 @@ select option { background: var(--card); color: var(--text); }
     if (l.startsWith('краевед')) return 'Краеведение Бурятии';
     if (l.startsWith('финанс')) return 'Финансовая грамотность';
     if (l.startsWith('бурят')) return 'Бурятская культура';
-    if (l.startsWith('брейн')) return 'Брейн-ринг';
     return s || 'Общее';
   }
 
   function softMatch(userAns, refAns) {
-    const u = nk(userAns), r = nk(refAns);
+    const u = nk(userAns);
+    const r = nk(refAns);
     if (!u || !r) return false;
     if (u === r) return true;
     if (u.length >= 3 && (r.includes(u) || u.includes(r))) return true;
-    const uNums = u.match(/\d+/g) || [], rNums = r.match(/\d+/g) || [];
+    const uNums = u.match(/\d+/g) || [];
+    const rNums = r.match(/\d+/g) || [];
     if (rNums.length && uNums.length && rNums.every(n => uNums.includes(n))) return true;
     const uW = u.split(' ').filter(w => w.length >= 3);
     const rW = r.split(' ').filter(w => w.length >= 3);
     if (!uW.length || !rW.length) return false;
     const hits = uW.filter(w => rW.some(rw => rw.startsWith(w.slice(0, 4)) || w.startsWith(rw.slice(0, 4)))).length;
     return hits / Math.min(uW.length, rW.length) >= 0.6;
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
   }
 
   function copyText(text) {
@@ -395,26 +408,91 @@ select option { background: var(--card); color: var(--text); }
       document.body.removeChild(ta);
     } catch (e) {}
     if (!ok) {
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) {}
     }
-    toast(ok ? 'Скопировано в буфер обмена' : 'Не удалось скопировать');
+    toast(ok ? 'Ссылка скопирована' : 'Не удалось скопировать');
   }
 
-  let toastTimer = null;
-  function toast(msg) {
-    const el = $('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
   /* =====================================================================
-   * 2. EMBEDDED STARTER DATABASE (SEASON 2026)
+   * 2. EMBEDDED DEMO DATABASE
    * ===================================================================== */
-  function getStarterRaw() {
+  function getDemoRaw() {
     return {
+      questions: [
+        { subject: 'История', text: 'В 1709 году по указу Петра I отлили серебряную «награду» весом около 5 кг с изображением 30 сребреников. Для кого предназначался этот «Орден Иуды»?', answer: 'Гетман Иван Мазепа', hint: 'В 1708 году этот гетман перешёл на сторону шведского короля Карла XII.', note: 'Орден Иуды (1709) был изготовлен Петром I как клеймо за измену Мазепы.' },
+        { subject: 'География', text: 'В пустыне Атакама дожди не идут десятилетиями, хотя она вытянута вдоль побережья Тихого океана. Как называется холодное океаническое течение у берегов Южной Америки, препятствующее образованию дождевых облаков?', answer: 'Перуанское течение (течение Гумбольдта)', hint: 'Одно название связано со страной к северу от Чили, другое — с немецким географом.', note: 'Холодная вода охлаждает приземный воздух и не даёт влаге конденсироваться.' },
+        { subject: 'Литература', text: 'В романе М. Ю. Лермонтова «Герой нашего времени» автор намеренно нарушает хронологию событий. Назовите повесть романа, действие которой на самом деле происходит в жизни Печорина раньше остальных.', answer: 'Тамань', hint: 'В этой повести Печорин сталкивается с контрабандистами в приморском городке.', note: 'Хронология: Тамань → Княжна Мери → Фаталист/Бэла → Максим Максимыч.' },
+        { subject: 'Русский язык', text: 'Правильно просклоняйте в творительном падеже (чем?) число 3 794.', answer: 'Тремя тысячами семьюстами девяноста четырьмя', hint: 'В сотнях склоняются обе части, а «девяносто» в косвенных падежах оканчивается на -а.', note: 'Норма: тремя тысячами семьюстами девяноста четырьмя.' },
+        { subject: 'Биология', text: 'Ни клубника, ни малина ягодами не являются. А вот эти два знакомых плода — зелёный с одной крупной «косточкой» и жёлтый тропический на гигантской траве — настоящие ботанические ягоды. Назовите оба плода.', answer: 'Авокадо и банан', hint: 'Из первого готовят гуакамоле, второй ошибочно считают растущим на пальмах.', note: 'Авокадо — односемянная ягода, банан — многосемянная ягода.' },
+        { subject: 'Математика', text: 'Сумма двух чисел равна 12, а их произведение равно 29. Найдите сумму квадратов этих чисел.', answer: '86', hint: 'Раскройте квадрат суммы (x + y)² и выразите x² + y².', note: 'x² + y² = 12² − 2·29 = 144 − 58 = 86.' },
+        { subject: 'Физика', text: 'Два резистора сопротивлением 6 Ом и 3 Ом соединили параллельно и подключили к источнику напряжения 12 В. Какая суммарная сила тока протекает через источник? Обязательно укажите единицу измерения.', answer: '6 А', hint: 'Rобщ = (6·3)/(6+3) = 2 Ом; затем I = U / R.', note: 'Без единицы измерения не засчитывать. I = 12 / 2 = 6 А.' },
+        { subject: 'Химия', text: 'При полном термическом разложении 50 г карбоната кальция (CaCO₃ → CaO + CO₂↑) выделяется углекислый газ. Найдите объём газа при н. у. (M(CaCO₃) = 100 г/моль, Vm = 22,4 л/моль). Обязательно укажите единицу измерения.', answer: '11,2 л', hint: 'n(CaCO₃) = 50 / 100 = 0,5 моль; столько же моль CO₂.', note: 'Без единицы измерения не засчитывать. V = 0,5 · 22,4 = 11,2 л.' },
+        { subject: 'Искусство', text: 'На раме этой знаменитой антивоенной картины 1871 года с пирамидой из черепов художник написал: «Посвящается всем великим завоевателям — прошедшим, настоящим и будущим». Назовите художника и картину.', answer: 'Василий Верещагин, Апофеоз войны', hint: 'Русский художник-баталист, участник Туркестанских походов.', note: 'Хранится в Государственной Третьяковской галерее.' },
+        { subject: 'Краеведение Бурятии', text: 'В 1956 году на Олимпиаде в Мельбурне этот уроженец Улан-Удэ стал первым советским олимпийским чемпионом по боксу. Назовите его имя и фамилию.', answer: 'Владимир Сафронов', hint: 'Завоевал золото в полулёгком весе в Мельбурне в 1956 году.', note: 'Владимир Константинович Сафронов.' },
+        { subject: 'Финансовая грамотность', kind: 'anagram', scrambled: 'НИДВЕДИД', text: 'Расшифруйте финансовый термин и мысленно поясните, что он означает.', answer: 'ДИВИДЕНД', hint: 'Выплата акционерам из прибыли компании.', note: 'Часть прибыли акционерного общества, распределяемая между акционерами.' },
+        { subject: 'Бурятская культура', text: 'Традиционная поперечная флейта бурят и монголов, знаменитая техникой игры с круговым дыханием. Назовите инструмент.', answer: 'Лимбэ', hint: 'Пять букв, начинается на «л».', note: 'Лимбэ позволяет вести непрерывную мелодию без пауз на вдох.' }
+      ],
+      blitzes: [
+        {
+          subject: 'Общая эрудиция',
+          anchor: 'ВЕКТОР',
+          questions: [
+            { q: 'Какой прибор указывает направление на магнитный север?' , a: 'Компас' },
+            { q: 'Как называется направленный отрезок в геометрии?', a: 'Вектор' },
+            { q: 'Векторная физическая величина — произведение массы тела на его скорость?', a: 'Импульс' },
+            { q: 'Какая сторона света противоположна востоку?', a: 'Запад' },
+            { q: 'Как называется устройство на крыше, показывающее направление ветра?', a: 'Флюгер' },
+            { q: 'У какого графика ось абсцисс направлена горизонтально, а эта ось — вертикально?', a: 'Ось ординат' },
+            { q: 'Какая птица в народных приметах «указывает» направление перелёта клином?', a: 'Журавль' },
+            { q: 'Как называется стрелка на экране компьютера, управляемая мышью?', a: 'Курсор' },
+            { q: 'Какая сила всегда направлена к центру Земли?', a: 'Сила тяжести' },
+            { q: 'Как в навигации называется угол между направлением на север и направлением на объект?', a: 'Азимут' },
+            { q: 'В какую сторону света движется Земля при вращении вокруг своей оси?', a: 'На восток' },
+            { q: 'Как называется графика, состоящая из математических кривых, а не пикселей?', a: 'Векторная графика' },
+            { q: 'Какой российский научный центр вирусологии в Новосибирской области носит название «Вектор»?', a: 'ГНЦ ВБ Вектор' }
+          ]
+        },
+        {
+          subject: 'Общая эрудиция',
+          anchor: 'ОГОНЬ',
+          questions: [
+            { q: 'Титан из греческой мифологии, похитивший огонь у богов и подаривший его людям?', a: 'Прометей' },
+            { q: 'Символ главных спортивных игр современности, зажигаемый в Греции от солнечных лучей?', a: 'Олимпийский огонь' },
+            { q: 'Прибрежная башня с мощным источником света, указывающая путь кораблям?', a: 'Маяк' },
+            { q: 'Роман-антиутопия Рэя Брэдбери о мире, в котором сжигают книги?', a: '451 градус по Фаренгейту' },
+            { q: 'Неугасимое пламя у мемориалов в память о павших героях?', a: 'Вечный огонь' },
+            { q: 'Праздничная проволочная палочка, разбрасывающая яркие безопасные искры?', a: 'Бенгальский огонь' },
+            { q: 'Сказка Х. К. Андерсена о солдате, нашедшем волшебный предмет для высекания искр?', a: 'Огниво' },
+            { q: 'Специалист по тушению возгораний (не путать с «пожарником»)?', a: 'Пожарный' },
+            { q: 'Геологическое образование на поверхности Земли, извергающее лаву и пепел?', a: 'Вулкан' },
+            { q: 'Ночной жук, способный светиться в темноте благодаря биолюминесценции?', a: 'Светлячок' },
+            { q: 'Архипелаг на крайнем юге Южной Америки, названный Магелланом из-за костров индейцев?', a: 'Огненная Земля' },
+            { q: 'Декоративные огни разных цветов и форм в ночном небе на праздниках?', a: 'Фейерверк' },
+            { q: 'Мифическое земноводное, которое, по средневековым поверьям, не сгорало в огне?', a: 'Саламандра' }
+          ]
+        }
+      ],
       filters: [
         {
           title: 'Республики РФ',
@@ -429,18 +507,6 @@ select option { background: var(--card); color: var(--text); }
           checkNote: 'Ложные: Приморье (край), Югра (автономный округ), Забайкалье (край).'
         },
         {
-          title: 'Отряд Грызуны',
-          prompt: 'Укажите 7 животных, относящихся к отряду Грызуны (Rodentia):',
-          items: [
-            { text: 'Хомяк', isTrue: true }, { text: 'Белка', isTrue: true },
-            { text: 'Заяц-беляк', isTrue: false }, { text: 'Капибара', isTrue: true },
-            { text: 'Дикобраз', isTrue: true }, { text: 'Землеройка', isTrue: false },
-            { text: 'Бобр', isTrue: true }, { text: 'Шиншилла', isTrue: true },
-            { text: 'Пищуха', isTrue: false }, { text: 'Суслик', isTrue: true }
-          ],
-          checkNote: 'Ложные: заяц-беляк и пищуха (Зайцеобразные), землеройка (Насекомоядные).'
-        },
-        {
           title: 'Полуострова',
           prompt: 'Укажите 7 географических объектов, являющихся полуостровами:',
           items: [
@@ -451,127 +517,20 @@ select option { background: var(--card); color: var(--text); }
             { text: 'Лабрадор', isTrue: true }, { text: 'Камчатка', isTrue: true }
           ],
           checkNote: 'Ложные (острова): Сахалин, Калимантан, Мадагаскар.'
-        },
-        {
-          title: 'Райцентры Бурятии',
-          prompt: 'Укажите 7 населённых пунктов — административных центров районов Бурятии:',
-          items: [
-            { text: 'Багдарин', isTrue: true }, { text: 'Усть-Баргузин', isTrue: false },
-            { text: 'Турунтаево', isTrue: true }, { text: 'Петропавловка', isTrue: true },
-            { text: 'Аршан', isTrue: false }, { text: 'Таксимо', isTrue: true },
-            { text: 'Сосново-Озёрское', isTrue: true }, { text: 'Бабушкин', isTrue: false },
-            { text: 'Кырен', isTrue: true }, { text: 'Нижнеангарск', isTrue: true }
-          ],
-          checkNote: 'Ложные: Усть-Баргузин (центр — Баргузин), Аршан (центр — Кырен), Бабушкин (центр — Кабанск).'
-        }
-      ],
-      questions: [
-        // 10 core subjects × 2 = 20
-        { subject: 'История', text: 'В 1709 году по указу Петра I отлили серебряную «награду» весом около 5 кг с изображением повесившегося человека и 30 сребреников. Для кого предназначался этот «Орден Иуды»?', answer: 'Гетман Иван Мазепа', hint: 'В 1708 году этот гетман перешёл на сторону шведского короля Карла XII.', note: 'Орден Иуды (1709) был изготовлен Петром I как клеймо за измену Мазепы.' },
-        { subject: 'История', text: 'Осенью 1768 года Екатерина II решилась на вариоляцию от опасной болезни. Материал взяли у мальчика Александра Маркова, которому она затем пожаловала дворянство и говорящую фамилию. Назовите болезнь и новую фамилию.', answer: 'Оспа и Оспенный', hint: 'Фамилия прямо образована от названия болезни.', note: 'Натуральная оспа и фамилия Оспенный.' },
-        { subject: 'География', text: 'В пустыне Атакама дожди не идут десятилетиями, хотя она вытянута вдоль побережья Тихого океана. Как называется холодное океаническое течение у берегов Южной Америки, препятствующее образованию дождевых облаков?', answer: 'Перуанское течение (течение Гумбольдта)', hint: 'Одно название связано со страной к северу от Чили, другое — с немецким географом.', note: 'Холодная вода охлаждает приземный воздух и не даёт влаге конденсироваться.' },
-        { subject: 'География', text: 'Из-за сплюснутости Земли у полюсов не Эверест, а вершина этого вулкана в Андах на территории Эквадора максимально удалена от центра Земли. Назовите этот вулкан.', answer: 'Чимборасо', hint: 'Название начинается на «Ч» и оканчивается на «о».', note: 'Вершина Чимборасо дальше от центра Земли на ~2,1 км, чем Эверест.' },
-        { subject: 'Литература', text: 'В романе М. Ю. Лермонтова «Герой нашего времени» автор намеренно нарушает хронологию событий. Назовите повесть романа, действие которой на самом деле происходит в жизни Печорина раньше остальных.', answer: 'Тамань', hint: 'В этой повести Печорин сталкивается с контрабандистами в приморском городке.', note: 'Хронология: Тамань → Княжна Мери → Фаталист/Бэла → Максим Максимыч.' },
-        { subject: 'Литература', text: 'В комедии «Горе от ума» Молчалин говорит о собачке: «Ваш шпиц, прелестный шпиц, не более напёрстка!» Как называется этот приём намеренного преуменьшения?', answer: 'Литота', hint: 'Антоним гиперболы; тот же приём в образе «мужичок с ноготок».', note: 'Литота — художественное преуменьшение.' },
-        { subject: 'Русский язык', text: 'Правильно просклоняйте в творительном падеже (чем?) число 3 794.', answer: 'Тремя тысячами семьюстами девяноста четырьмя', hint: 'В сотнях склоняются обе части, а «девяносто» в косвенных падежах оканчивается на -а.', note: 'Норма: тремя тысячами семьюстами девяноста четырьмя.' },
-        { subject: 'Русский язык', text: 'Восстановите русскую пословицу из научного перевода: «Отсутствие достоверных сведений о безопасной глубине и рельефе дна водоёма является основанием для отказа от попытки его пересечения».', answer: 'Не зная броду, не суйся в воду', hint: 'В пословице есть рифма к слову «воду».', note: 'Классическая русская пословица о предосторожности.' },
-        { subject: 'Биология', text: 'Ни клубника, ни малина ягодами не являются. А вот эти два знакомых плода — зелёный с одной крупной «косточкой» и жёлтый тропический на гигантской траве — настоящие ботанические ягоды. Назовите оба плода.', answer: 'Авокадо и банан', hint: 'Из первого готовят гуакамоле, второй ошибочно считают растущим на пальмах.', note: 'Авокадо — односемянная ягода, банан — многосемянная ягода.' },
-        { subject: 'Биология', text: 'Назовите оба ядовитых вида змей, обитающих на территории Республики Бурятия.', answer: 'Обыкновенная гадюка и обыкновенный щитомордник', hint: 'У первой часто есть зигзаг на спине, у второго — термочувствительные ямки.', note: 'В Бурятии встречаются обыкновенная гадюка и обыкновенный (Палласов) щитомордник.' },
-        { subject: 'Математика', text: 'Сумма двух чисел равна 12, а их произведение равно 29. Найдите сумму квадратов этих чисел.', answer: '86', hint: 'Раскройте квадрат суммы (x + y)² и выразите x² + y².', note: 'x² + y² = 12² − 2·29 = 144 − 58 = 86.' },
-        { subject: 'Математика', text: 'Найдите площадь треугольника со сторонами 13, 14 и 15.', answer: '84', hint: 'Формула Герона с полупериметром p = 21.', note: 'S = √(21·8·7·6) = 84.' },
-        { subject: 'Физика', text: 'Два резистора сопротивлением 6 Ом и 3 Ом соединили параллельно и подключили к источнику напряжения 12 В. Какая суммарная сила тока протекает через источник? Обязательно укажите единицу измерения.', answer: '6 А', hint: 'Rобщ = (6·3)/(6+3) = 2 Ом; затем I = U / R.', note: 'Без единицы измерения не засчитывать. I = 12 / 2 = 6 А.' },
-        { subject: 'Физика', text: 'Тележка массой 2 кг движется со скоростью 6 м/с и сцепляется с покоящейся тележкой массой 4 кг. Найдите их общую скорость сразу после удара. Обязательно укажите единицу измерения.', answer: '2 м/с', hint: 'Закон сохранения импульса: 2·6 = (2+4)·v.', note: 'Без единицы измерения не засчитывать. v = 12 / 6 = 2 м/с.' },
-        { subject: 'Химия', text: 'При полном термическом разложении 50 г карбоната кальция (CaCO₃ → CaO + CO₂↑) выделяется углекислый газ. Найдите объём газа при н. у. (M(CaCO₃) = 100 г/моль, Vm = 22,4 л/моль). Обязательно укажите единицу измерения.', answer: '11,2 л', hint: 'n(CaCO₃) = 50 / 100 = 0,5 моль; столько же моль CO₂.', note: 'Без единицы измерения не засчитывать. V = 0,5 · 22,4 = 11,2 л.' },
-        { subject: 'Химия', text: 'Вычислите массовую долю кристаллизационной воды (в %) в медном купоросе CuSO₄·5H₂O (Cu=64, S=32, O=16, H=1). Обязательно укажите единицу измерения.', answer: '36%', hint: 'M(CuSO₄)=160, M(5H₂O)=90, общая масса 250 г/моль.', note: 'Без единицы измерения не засчитывать. 90 / 250 = 36%.' },
-        { subject: 'Искусство', text: 'На раме этой знаменитой антивоенной картины 1871 года с пирамидой из черепов художник написал: «Посвящается всем великим завоевателям — прошедшим, настоящим и будущим». Назовите художника и картину.', answer: 'Василий Верещагин, Апофеоз войны', hint: 'Русский художник-баталист, участник Туркестанских походов.', note: 'Хранится в Государственной Третьяковской галерее.' },
-        { subject: 'Искусство', text: 'Как в парижских театрах XIX века называли наёмного зрителя, который за плату должен был аплодировать или срывать выступление свистом?', answer: 'Клакёр', hint: 'От французского глагола claquer (хлопать).', note: 'Группа таких зрителей называлась клакой.' },
-        { subject: 'Краеведение Бурятии', text: 'В 1956 году на Олимпиаде в Мельбурне этот уроженец Улан-Удэ стал первым советским олимпийским чемпионом по боксу. Назовите его имя и фамилию.', answer: 'Владимир Сафронов', hint: 'Завоевал золото в полулёгком весе в Мельбурне в 1956 году.', note: 'Владимир Константинович Сафронов.' },
-        { subject: 'Краеведение Бурятии', text: 'В 1899–1902 гг. этот бурятский путешественник и востоковед тайно проник в Лхасу и сделал первые фотографии дворца Потала, получив премию имени Пржевальского. Назовите его имя и фамилию.', answer: 'Гомбожаб Цыбиков', hint: 'Автор книги «Буддист паломник у святынь Тибета».', note: 'Выдающийся учёный, преподавал в Верхнеудинске.' },
-        // Special: Финансовая грамотность (4)
-        { subject: 'Финансовая грамотность', kind: 'anagram', scrambled: 'НИДВЕДИД', text: 'Расшифруйте финансовый термин и мысленно поясните, что он означает.', answer: 'ДИВИДЕНД', hint: 'Выплата акционерам из прибыли компании.', note: 'Часть прибыли акционерного общества, распределяемая между акционерами.' },
-        { subject: 'Финансовая грамотность', text: 'После 1 сентября 2025 года мошенники убедили человека оформить онлайн кредит на 350 000 рублей. Через какой минимальный срок банк имеет право перечислить деньги и как называется этот механизм?', answer: '48 часов, период охлаждения', hint: 'Для сумм от 200 000 рублей действует пауза в двое суток.', note: 'Закон о периоде охлаждения: 48 часов для кредитов свыше 200 тыс. ₽.' },
-        { subject: 'Финансовая грамотность', kind: 'anagram', scrambled: 'УРЭОКС', text: 'Расшифруйте банковский термин (специальный безопасный счёт при покупке квартиры в новостройке).', answer: 'ЭСКРОУ', hint: 'Деньги лежат на этом счёте до сдачи дома застройщиком.', note: 'Эскроу-счёт защищает деньги дольщиков до выполнения обязательств.' },
-        { subject: 'Финансовая грамотность', text: 'Какова стандартная максимальная сумма страхового возмещения по вкладам физических лиц в одном банке через АСВ (Агентство по страхованию вкладов)?', answer: '1,4 млн рублей', hint: 'Чуть меньше полутора миллионов рублей.', note: 'Базовый лимит страхования вкладов АСВ — 1,4 млн ₽.' },
-        // Special: Бурятская культура (4)
-        { subject: 'Бурятская культура', text: 'Этот предмет мужского костюма символизирует честь и силу; через него нельзя перешагивать, а обмен ими скреплял сватовство. Назовите его по-русски и по-бурятски.', answer: 'Пояс — бэһэ', hint: 'Им подпоясывают традиционный халат дэгэл.', note: 'Пояс (бэһэ) — сакральный элемент традиционного бурятского костюма.' },
-        { subject: 'Бурятская культура', text: 'Традиционная поперечная флейта бурят и монголов, знаменитая техникой игры с круговым дыханием. Назовите инструмент.', answer: 'Лимбэ', hint: 'Пять букв, начинается на «л».', note: 'Лимбэ позволяет вести непрерывную мелодию без пауз на вдох.' },
-        { subject: 'Бурятская культура', text: 'Как называется традиционное бурятское сладкое блюдо из перетёртой черёмухи со сметаной или творогом?', answer: 'Холисо', hint: 'Шесть букв, начинается на «х», оканчивается на «о».', note: 'Популярное национальное угощение на праздниках.' },
-        { subject: 'Бурятская культура', text: 'Как называется обряд очищения огнём, который проводят в дацанах накануне Сагаалгана, сжигая ритуальную пирамиду соор?', answer: 'Дугжууба', hint: 'Перед обрядом люди обтираются кусочком теста и приносят его к костру.', note: 'Обрядовый костёр Дугжууба символизирует избавление от всего плохого.' },
-        // Brain-ring (6)
-        { subject: 'Брейн-ринг', text: '[Байкаловедение · 1 б.] Мельчайший рачок-эндемик, главный природный фильтр Байкала?', answer: 'Эпишура', hint: 'Очищает воду Байкала до уникальной прозрачности.', note: 'Байкальская эпишура пропускает через себя огромный объём воды.' },
-        { subject: 'Брейн-ринг', text: '[Байкаловедение · 2 б.] Ураганный ветер Байкала в районе Малого Моря (скорость свыше 40 м/с)?', answer: 'Сарма', hint: 'Назван по долине реки, откуда вырывается.', note: 'Самый сильный и опасный ветер Байкала.' },
-        { subject: 'Брейн-ринг', text: '[Китай · 1 б.] Как называют космонавтов Китайской Народной Республики?', answer: 'Тайконавты', hint: 'От китайского слова «тайкун» — космос.', note: 'Официальный международный термин для китайских космонавтов.' },
-        { subject: 'Брейн-ринг', text: '[ИТ / Renderia · 1 б.] Процесс преобразования 3D-сцены в готовое 2D-изображение или видео?', answer: 'Рендеринг', hint: 'Слово-основа в названии направления Renderia.', note: 'Финальный этап визуализации в 3D-графике.' },
-        { subject: 'Брейн-ринг', text: '[Общая эрудиция · 2 б.] Какая планета Солнечной системы вращается вокруг своей оси в обратную сторону (с востока на запад) и имеет сутки длиннее года?', answer: 'Венера', hint: 'Вторая планета от Солнца.', note: 'Звёздные сутки на Венере (~243 земных дня) длиннее венерианского года (~225 дней).' },
-        { subject: 'Брейн-ринг', text: '[Общая эрудиция · 3 б.] Какой химический элемент назван в честь скандинавского бога грома Тора?', answer: 'Торий', hint: 'Радиоактивный металл с символом Th.', note: 'Открыт Й. Берцелиусом в 1828 году.' }
-      ],
-      blitzes: [
-        {
-          subject: 'Литература', anchor: 'ПИСЬМО',
-          questions: [
-            { q: 'Кому Татьяна Ларина призналась в любви в знаменитом французском письме?', a: 'Онегину' },
-            { q: 'Какую единственную надпись вместо адреса вывел на конверте Ванька Жуков?', a: 'На деревню дедушке' },
-            { q: 'Какому приятелю в Петербург Хлестаков писал письмо о чиновниках?', a: 'Тряпичкину' },
-            { q: 'От какой героини «Героя нашего времени» Печорин получает прощальное письмо?', a: 'От Веры' },
-            { q: 'Как называется лирический жанр стихотворения-обращения к адресату?', a: 'Послание' },
-            { q: 'Какой первый роман Ф. М. Достоевского целиком построен в форме писем?', a: 'Бедные люди' },
-            { q: 'Кто автор «Писем русского путешественника» (1791)?', a: 'Карамзин' },
-            { q: 'Какая героиня «Обломова» получает от Ильи Ильича письмо с отказом?', a: 'Ольга Ильинская' },
-            { q: 'Какая героиня «Пиковой дамы» получает любовные записки от Германна?', a: 'Лизавета Ивановна' },
-            { q: 'Ранний рассказ Чехова в форме письма провинциального помещика?', a: 'Письмо к учёному соседу' },
-            { q: 'Фамилия телеграфиста из «Гранатового браслета», писавшего Вере Шеиной?', a: 'Желтков' },
-            { q: 'В какой повести Пушкина дупло старого дуба служит тайным «почтовым ящиком»?', a: 'Дубровский' },
-            { q: 'Как называется роман, написанный в форме переписки персонажей?', a: 'Эпистолярный роман' }
-          ]
-        },
-        {
-          subject: 'География', anchor: 'МОРЕ',
-          questions: [
-            { q: 'Какое море в Атлантическом океане не имеет сухопутных берегов?', a: 'Саргассово' },
-            { q: 'Какое море между Босфором и Дарданеллами считается самым маленьким в мире?', a: 'Мраморное' },
-            { q: 'Какое море считается самым мелководным на Земле?', a: 'Азовское' },
-            { q: 'Какое море Мирового океана является самым солёным и тёплым?', a: 'Красное' },
-            { q: 'В какое внутреннее море России впадает Северная Двина?', a: 'Белое' },
-            { q: 'В каком море Тихого океана находится Марианская впадина?', a: 'Филиппинское' },
-            { q: 'Какое море омывает берега Европы, Азии и Африки?', a: 'Средиземное' },
-            { q: 'Какое море разделяет Чукотку и Аляску?', a: 'Берингово' },
-            { q: 'Какое крупнейшее озеро планеты традиционно называют морем?', a: 'Каспийское' },
-            { q: 'Какое море получило цветное название из-за наносов Хуанхэ?', a: 'Жёлтое' },
-            { q: 'Какое море разделяет Апеннинский и Балканский полуострова?', a: 'Адриатическое' },
-            { q: 'В какое море Северного Ледовитого океана впадают Обь и Енисей?', a: 'Карское' },
-            { q: 'Какой пролив соединяет Чёрное и Азовское моря?', a: 'Керченский пролив' }
-          ]
-        },
-        {
-          subject: 'Общая эрудиция (Микс)', anchor: 'ЗОЛОТО',
-          questions: [
-            { q: 'Химический символ золота в таблице Менделеева?', a: 'Au' },
-            { q: 'Фригийский царь из мифов, всё к чему прикасался превращавший в золото?', a: 'Мидас' },
-            { q: 'Какую медаль получает спортсмен, занявший 1-е место на Олимпиаде?', a: 'Золотую' },
-            { q: 'Какой известный туристический маршрут по древним городам России называют «Золотым»?', a: 'Золотое кольцо' },
-            { q: 'За каким сокровищем плавали аргонавты в Колхиду?', a: 'Золотое руно' },
-            { q: 'Главная награда Каннского кинофестиваля?', a: 'Золотая пальмовая ветвь' },
-            { q: 'Знаменитый роман Ильфа и Петрова — продолжение «Двенадцати стульев»?', a: 'Золотой телёнок' },
-            { q: 'Как называется массовая лихорадка старателей на Клондайке в конце XIX века?', a: 'Золотая лихорадка' },
-            { q: 'Сказка Алексея Толстого про Буратино и волшебный предмет?', a: 'Золотой ключик' },
-            { q: 'Какое правило пропорций (~1,618) в искусстве и природе называют «золотым»?', a: 'Золотое сечение' },
-            { q: 'Какая свадьба отмечается супругами через 50 лет совместной жизни?', a: 'Золотая' },
-            { q: 'Какое время года воспел Исаак Левитан на картине «Золотая ...»?', a: 'Осень' },
-            { q: 'Какой мост в Сан-Франциско носит название «Золотые ...»?', a: 'Ворота' }
-          ]
         }
       ]
     };
   }
 
   /* =====================================================================
-   * 3. UNIVERSAL DATABASE NORMALIZER & STATE
+   * 3. DATABASE NORMALIZER & MERGER
    * ===================================================================== */
   function extractFromAnyJson(raw) {
     const out = { questions: [], blitzes: [], filters: [] };
     if (!raw || typeof raw !== 'object') return out;
 
     const pushQ = (q, fallbackSubj) => {
+      if (!q || typeof q !== 'object') return;
       const text = String(q.text || q.q || '').trim();
       if (!text) return;
       const subject = normSubj(q.subject || q.category || fallbackSubj || 'Общее');
@@ -603,7 +562,7 @@ select option { background: var(--card); color: var(--text); }
       if (!b || !Array.isArray(b.questions) || !b.questions.length) return;
       const anchor = String(b.anchor || b.subject || 'БЛИЦ').trim();
       out.blitzes.push({
-        id: hashId('b', anchor + '|' + b.questions[0].q),
+        id: hashId('b', anchor + '|' + (b.questions[0].q || b.questions[0].text || '')),
         subject: String(b.subject || 'Общая эрудиция').trim(),
         anchor,
         questions: b.questions.map(x => ({
@@ -614,66 +573,49 @@ select option { background: var(--card); color: var(--text); }
       });
     };
 
-    const pushBrainring = brArr => {
-      (brArr || []).forEach(t => {
-        if (t && Array.isArray(t.items)) {
-          t.items.forEach(it => {
-            pushQ({
-              subject: 'Брейн-ринг',
-              text: `[${t.theme || 'Брейн-ринг'} · ${it.points || 1} б.] ${it.q || it.text || ''}`,
-              answer: it.a || it.answer || '',
-              hint: it.hint || '',
-              note: it.note || ''
-            }, 'Брейн-ринг');
-          });
-        } else if (t && (t.text || t.q)) {
-          pushQ(t, 'Брейн-ринг');
-        }
-      });
-    };
-
     const pushPack = pk => {
       if (!pk || typeof pk !== 'object') return;
       (pk.filters || []).forEach(pushFilter);
       (pk.subjects || []).forEach(s => pushQ(s, s.subject));
       (pk.special || []).forEach(sp => pushQ(sp, sp.category));
       (pk.blitzes || []).forEach(pushBlitz);
-      pushBrainring(pk.brainring);
     };
 
     if (Array.isArray(raw)) {
       raw.forEach(item => {
-        if (item.questions) pushBlitz(item);
-        else if (item.items && item.prompt) pushFilter(item);
-        else if (item.subjects && item.filters) pushPack(item);
+        if (item && item.questions) pushBlitz(item);
+        else if (item && item.items && item.prompt) pushFilter(item);
+        else if (item && item.subjects && item.filters) pushPack(item);
         else pushQ(item);
       });
       return out;
     }
 
     if (Array.isArray(raw.packs)) raw.packs.forEach(pushPack);
-    if (Array.isArray(raw.subjects) && Array.isArray(raw.filters)) pushPack(raw);
-    else {
+    if (Array.isArray(raw.subjects) && Array.isArray(raw.filters)) {
+      pushPack(raw);
+    } else {
       if (Array.isArray(raw.filters)) raw.filters.forEach(pushFilter);
       if (Array.isArray(raw.blitzes)) raw.blitzes.forEach(pushBlitz);
       if (Array.isArray(raw.questions)) raw.questions.forEach(q => pushQ(q));
-      if (Array.isArray(raw.brainring)) pushBrainring(raw.brainring);
     }
 
     if (raw.archive) {
-      if (Array.isArray(raw.archive)) raw.archive.forEach(q => pushQ(q));
-      else {
+      if (Array.isArray(raw.archive)) {
+        raw.archive.forEach(q => pushQ(q));
+      } else {
         (raw.archive.filters || []).forEach(pushFilter);
         (raw.archive.blitzes || []).forEach(pushBlitz);
         (raw.archive.questions || []).forEach(q => pushQ(q));
-        pushBrainring(raw.archive.brainring);
       }
     }
     return out;
   }
 
   function mergeDB(...dbs) {
-    const qMap = new Map(), fMap = new Map(), bMap = new Map();
+    const qMap = new Map();
+    const fMap = new Map();
+    const bMap = new Map();
     dbs.forEach(db => {
       if (!db) return;
       (db.questions || []).forEach(q => { if (!qMap.has(q.id)) qMap.set(q.id, q); });
@@ -687,27 +629,31 @@ select option { background: var(--card); color: var(--text); }
     };
   }
 
+  /* =====================================================================
+   * 4. APPLICATION STATE & STORAGE
+   * ===================================================================== */
   function defaultUser() {
     return {
       theme: 'dark',
-      addSlowToMistakes: false,
-      guide30: true,
       mistakes: {}, // { [qId]: { streak: 0, addedAt: ts } }
-      stats: {}, // { [topic]: { solved: 0, ok: 0, timeSum: 0 } }
+      stats: {}, // { [topic]: { sessions?: 0, solved: 0, ok: 0, timeSum: 0 } }
       daily: {} // { 'YYYY-MM-DD': count }
     };
   }
 
   const APP = {
     nav: 'train', // 'train' | 'mistakes' | 'stats' | 'base'
-    dbStatus: 'Встроенная стартовая база',
+    dbStatus: 'Демо-база',
     onlineLoaded: false,
-    db: extractFromAnyJson(getStarterRaw()),
-    customRawList: [],
+    onlineRaw: null,
+    customStore: { mode: 'add', items: [] },
+    db: extractFromAnyJson(getDemoRaw()),
     user: defaultUser(),
-    hw: null, // parsed URL homework
-    session: null, // active session object
-    timerId: null
+    hw: null,
+    session: null,
+    timerId: null,
+    importMode: 'add',
+    resetStatsStep: false
   };
 
   function loadUser() {
@@ -730,29 +676,39 @@ select option { background: var(--card); color: var(--text); }
     updateMistakeBadge();
   }
 
-  function loadCustomDB() {
+  function loadCustomStore() {
     try {
       const raw = sGet(LS_CUSTOM_DB);
       if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) APP.customRawList = arr;
+        const d = JSON.parse(raw);
+        if (d && Array.isArray(d.items)) {
+          APP.customStore = { mode: d.mode === 'replace' ? 'replace' : 'add', items: d.items };
+        }
       }
     } catch (e) {}
   }
 
-  function rebuildDB(onlineRaw) {
-    const parts = [extractFromAnyJson(getStarterRaw())];
-    if (onlineRaw) parts.push(extractFromAnyJson(onlineRaw));
-    APP.customRawList.forEach(r => parts.push(extractFromAnyJson(r)));
+  function saveCustomStore() {
+    sSet(LS_CUSTOM_DB, JSON.stringify(APP.customStore));
+  }
+
+  function rebuildDB() {
+    const parts = [];
+    if (APP.customStore.mode !== 'replace' || !APP.customStore.items.length) {
+      parts.push(extractFromAnyJson(getDemoRaw()));
+      if (APP.onlineRaw) parts.push(extractFromAnyJson(APP.onlineRaw));
+    }
+    APP.customStore.items.forEach(r => parts.push(extractFromAnyJson(r)));
     APP.db = mergeDB(...parts);
   }
 
-  function todayKey() {
-    const d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function addMistake(qId) {
+    if (!qId) return;
+    APP.user.mistakes[qId] = { streak: 0, addedAt: Date.now() };
+    saveUser();
   }
 
-  function recordAttempt(topic, isOk, sec, qId, isMistakeSession) {
+  function recordQuestionAttempt(topic, isOk, sec, qId, isMistakeSession) {
     const u = APP.user;
     if (!u.stats[topic]) u.stats[topic] = { solved: 0, ok: 0, timeSum: 0 };
     u.stats[topic].solved += 1;
@@ -765,18 +721,30 @@ select option { background: var(--card); color: var(--text); }
     if (qId) {
       if (!isOk) {
         u.mistakes[qId] = { streak: 0, addedAt: Date.now() };
-      } else {
-        if (u.mistakes[qId]) {
-          u.mistakes[qId].streak = (u.mistakes[qId].streak || 0) + 1;
-          if (u.mistakes[qId].streak >= 2) {
-            delete u.mistakes[qId];
-            if (isMistakeSession) toast('Вопрос усвоен и убран из ошибок! ✓');
-          }
-        } else if (u.addSlowToMistakes && sec > 30) {
-          u.mistakes[qId] = { streak: 0, addedAt: Date.now() };
+      } else if (sec > 30) {
+        u.mistakes[qId] = { streak: 0, addedAt: Date.now() };
+      } else if (u.mistakes[qId]) {
+        u.mistakes[qId].streak = (u.mistakes[qId].streak || 0) + 1;
+        if (u.mistakes[qId].streak >= 2) {
+          delete u.mistakes[qId];
+          if (isMistakeSession) toast('Вопрос усвоен и убран из ошибок! ✓');
         }
       }
     }
+    saveUser();
+  }
+
+  function recordPartialSession(topic, correctCount, totalCount, sec) {
+    const u = APP.user;
+    if (!u.stats[topic]) u.stats[topic] = { sessions: 0, solved: 0, ok: 0, timeSum: 0 };
+    const st = u.stats[topic];
+    st.sessions = (st.sessions || 0) + 1;
+    st.ok = (st.ok || 0) + correctCount;
+    st.solved = (st.solved || 0) + totalCount;
+    if (sec > 0 && sec < 600) st.timeSum = (st.timeSum || 0) + sec;
+
+    const tk = todayKey();
+    u.daily[tk] = (u.daily[tk] || 0) + 1;
     saveUser();
   }
 
@@ -789,12 +757,16 @@ select option { background: var(--card); color: var(--text); }
     const cnt = getActiveMistakeItems().length;
     const b = $('navMistakeBadge');
     if (!b) return;
-    if (cnt > 0) { b.textContent = cnt > 99 ? '99+' : cnt; b.style.display = 'flex'; }
-    else b.style.display = 'none';
+    if (cnt > 0) {
+      b.textContent = cnt > 99 ? '99+' : String(cnt);
+      b.style.display = 'flex';
+    } else {
+      b.style.display = 'none';
+    }
   }
 
   /* =====================================================================
-   * 4. BOTTOM SHEET & TIMER LOOP
+   * 5. SHEET & TIMER
    * ===================================================================== */
   function openSheet(html) {
     $('sheetContent').innerHTML = '<div class="sheet-handle"></div>' + html;
@@ -808,7 +780,10 @@ select option { background: var(--card); color: var(--text); }
   });
 
   function stopTimer() {
-    if (APP.timerId) { clearInterval(APP.timerId); APP.timerId = null; }
+    if (APP.timerId) {
+      clearInterval(APP.timerId);
+      APP.timerId = null;
+    }
   }
 
   function startTimerTick() {
@@ -824,7 +799,6 @@ select option { background: var(--card); color: var(--text); }
         if (rem <= 0) {
           ses.blitzRem = 0;
           ses.blitzEnd = null;
-          if (lbl) { lbl.textContent = '00:00'; lbl.className = 'pill pill-rose tabular'; }
           ses.view = 'summary';
           render();
         } else {
@@ -840,10 +814,10 @@ select option { background: var(--card); color: var(--text); }
       }
 
       if ((ses.kind === 'questions' && ses.phase !== 'input') || (ses.kind === 'filters' && ses.filterChecked)) return;
-      if (!ses.useGuide) return;
 
       const elapsed = (Date.now() - ses.qStart) / 1000;
-      const lbl = $('guideLbl'), fill = $('guideFill');
+      const lbl = $('guideLbl');
+      const fill = $('guideFill');
       if (!lbl || !fill) return;
       const rem = 30 - elapsed;
       if (rem > 0) {
@@ -852,9 +826,8 @@ select option { background: var(--card); color: var(--text); }
         fill.style.width = Math.max(0, (rem / 30) * 100) + '%';
         fill.className = 'guide-fill' + (rem <= 7 ? ' warn' : '');
       } else {
-        const over = Math.floor(elapsed - 30);
-        lbl.textContent = '+' + over + 'с';
-        lbl.className = 'pill pill-amber tabular';
+        lbl.textContent = '30с вышло · ' + Math.floor(elapsed) + 'с';
+        lbl.className = 'pill pill-rose tabular';
         fill.style.width = '100%';
         fill.className = 'guide-fill over';
       }
@@ -862,26 +835,17 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 5. SESSION LAUNCHERS
+   * 6. SESSION LAUNCHERS
    * ===================================================================== */
-  function shuffleArr(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function startQuestionSession(title, items, opts = {}) {
+  function startQuestionSession(title, items, opts) {
+    const o = opts || {};
     if (!items || !items.length) { toast('Нет вопросов для этой тренировки'); return; }
-    let list = opts.noShuffle ? [...items] : shuffleArr(items);
-    if (opts.count && opts.count > 0 && opts.count < list.length) list = list.slice(0, opts.count);
+    let list = o.noShuffle ? [...items] : shuffleArr(items);
+    if (o.count && o.count > 0 && o.count < list.length) list = list.slice(0, o.count);
     APP.session = {
       kind: 'questions',
       title,
-      isMistakes: !!opts.isMistakes,
-      useGuide: opts.useGuide !== undefined ? opts.useGuide : APP.user.guide30,
+      isMistakes: !!o.isMistakes,
       items: list,
       queue: list.map((_, i) => i),
       statuses: Array(list.length).fill('pending'),
@@ -892,7 +856,8 @@ select option { background: var(--card); color: var(--text); }
       userInput: '',
       matchOk: false,
       showHint: false,
-      qStart: Date.now()
+      qStart: Date.now(),
+      lastElapsed: 0
     };
     APP.hw = null;
     startTimerTick();
@@ -901,7 +866,7 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function startBlitzSession(blitzObj) {
-    if (!blitzObj || !blitzObj.questions.length) { toast('Блиц пуст'); return; }
+    if (!blitzObj || !blitzObj.questions || !blitzObj.questions.length) { toast('Нет блицев в базе'); return; }
     APP.session = {
       kind: 'blitz',
       title: 'Блиц «' + blitzObj.anchor + '»',
@@ -910,6 +875,7 @@ select option { background: var(--card); color: var(--text); }
       blitzDur: 60,
       blitzRem: 60,
       blitzEnd: null,
+      recorded: false,
       items: blitzObj.questions,
       queue: blitzObj.questions.map((_, i) => i),
       statuses: Array(blitzObj.questions.length).fill('pending'),
@@ -925,16 +891,14 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function startFilterSession(filterList) {
-    if (!filterList || !filterList.length) { toast('Нет фильтров'); return; }
+    if (!filterList || !filterList.length) { toast('Нет фильтров в базе'); return; }
     APP.session = {
       kind: 'filters',
       title: 'Капитанский фильтр',
-      useGuide: true,
       items: [...filterList],
       idx: 0,
       sel: [],
       filterChecked: false,
-      results: [],
       view: 'running',
       qStart: Date.now()
     };
@@ -944,11 +908,21 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 6. RENDERING: MAIN ROUTER
+   * 7. MAIN ROUTER & SHARED HELPERS
    * ===================================================================== */
+  function accPill(topic) {
+    const st = APP.user.stats[topic];
+    if (!st || !st.solved) return '';
+    const pct = Math.round((st.ok / st.solved) * 100);
+    const cls = pct >= 80 ? 'pill-emerald' : pct >= 60 ? 'pill-amber' : 'pill-rose';
+    return '<span class="pill ' + cls + ' tabular">' + pct + '%</span>';
+  }
+
   function render() {
     updateMistakeBadge();
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === APP.nav && !APP.session));
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.nav === APP.nav && !APP.session);
+    });
     $('bottomNav').style.display = APP.session ? 'none' : 'block';
 
     if (APP.session) {
@@ -956,7 +930,8 @@ select option { background: var(--card); color: var(--text); }
       renderSession();
       return;
     }
-    $('headerSub').textContent = APP.onlineLoaded ? 'Онлайн-база подключена' : 'Личный тренажёр';
+
+    $('headerSub').textContent = APP.onlineLoaded ? 'Общая база подключена' : 'Личный тренажёр';
 
     if (APP.nav === 'train') renderTrainTab();
     else if (APP.nav === 'mistakes') renderMistakesTab();
@@ -964,16 +939,8 @@ select option { background: var(--card); color: var(--text); }
     else if (APP.nav === 'base') renderBaseTab();
   }
 
-  function accPill(topic) {
-    const st = APP.user.stats[topic];
-    if (!st || !st.solved) return '';
-    const pct = Math.round((st.ok / st.solved) * 100);
-    const cls = pct >= 80 ? 'pill-emerald' : pct >= 60 ? 'pill-amber' : 'pill-rose';
-    return `<span class="pill ${cls} tabular">${pct}%</span>`;
-  }
-
   /* =====================================================================
-   * 7. TAB 1: ТРЕНИРОВКА
+   * 8. TAB 1: ТРЕНИРОВКА
    * ===================================================================== */
   function renderTrainTab() {
     const qs = APP.db.questions;
@@ -982,68 +949,42 @@ select option { background: var(--card); color: var(--text); }
 
     let hwHtml = '';
     if (APP.hw) {
-      hwHtml = `<div class="card box-hw">
-        <div class="row-between">
-          <span class="pill pill-blue">Задание по ссылке</span>
-          <button class="btn-sm" id="btnDismissHw" style="border:none;background:transparent">✕</button>
-        </div>
-        <div class="fw7" style="font-size:16px;margin:8px 0 4px">${esc(APP.hw.label)}</div>
-        <div class="sm muted" style="margin-bottom:12px">${esc(APP.hw.desc)}</div>
-        <button class="btn btn-primary btn-full" id="btnStartHw">Начать тренировку</button>
-      </div>`;
+      hwHtml = '<div class="card box-hw">'
+        + '<div class="row-between"><span class="pill pill-blue">Задание по ссылке</span>'
+        + '<button class="btn-sm" id="btnDismissHw" style="border:none;background:transparent">✕</button></div>'
+        + '<div class="fw7" style="font-size:16px;margin:8px 0 4px">' + esc(APP.hw.label) + '</div>'
+        + '<div class="sm muted" style="margin-bottom:12px">' + esc(APP.hw.desc) + '</div>'
+        + '<button class="btn btn-primary btn-full" id="btnStartHw">Начать задание</button>'
+        + '</div>';
     }
 
-    $('appMain').innerHTML = `
-      ${hwHtml}
-      <div class="stack">
-        <button class="quick-card" id="btnQuickBlitz">
-          <div class="row" style="flex-wrap:nowrap">
-            <div class="quick-icon" style="background:var(--amber-bg);color:var(--amber)">⚡</div>
-            <div>
-              <div class="fw7">Блиц · 13 вопросов</div>
-              <div class="xs muted">Слово-тема, таймер, пропуск с возвратом · ${APP.db.blitzes.length} шт.</div>
-            </div>
-          </div>
-          ${accPill('Блицы') || '<span class="muted">›</span>'}
-        </button>
+    const tilesHtml = '<button class="subj-tile" data-topic="Микс" ' + (qs.length ? '' : 'disabled') + '>'
+      + '<div class="subj-name">🎲 Микс (все темы)</div>'
+      + '<div class="row-between"><span class="xs muted tabular">' + qs.length + ' вопр.</span></div>'
+      + '</button>'
+      + SUBJECTS_LIST.map(t => {
+        const c = counts[t] || 0;
+        return '<button class="subj-tile" data-topic="' + esc(t) + '" ' + (c ? '' : 'disabled') + '>'
+          + '<div class="subj-name">' + esc(t) + '</div>'
+          + '<div class="row-between"><span class="xs muted tabular">' + c + ' вопр.</span>' + accPill(t) + '</div>'
+          + '</button>';
+      }).join('');
 
-        <button class="quick-card" id="btnQuickFilter">
-          <div class="row" style="flex-wrap:nowrap">
-            <div class="quick-icon" style="background:var(--blue-bg);color:var(--blue)">🎯</div>
-            <div>
-              <div class="fw7">Капитанский фильтр · 7 из 10</div>
-              <div class="xs muted">Поиск 3 лишних, таймер 30с · ${APP.db.filters.length} шт.</div>
-            </div>
-          </div>
-          ${accPill('Фильтры') || '<span class="muted">›</span>'}
-        </button>
-
-        <button class="quick-card" id="btnQuickMix">
-          <div class="row" style="flex-wrap:nowrap">
-            <div class="quick-icon" style="background:var(--emerald-bg);color:var(--emerald)">🎲</div>
-            <div>
-              <div class="fw7">Быстрый микс · 10 вопросов</div>
-              <div class="xs muted">Случайные вопросы по всем предметам и спецтемам</div>
-            </div>
-          </div>
-          <span class="muted">›</span>
-        </button>
-      </div>
-
-      <div class="sm fw6 muted" style="padding:4px 2px 0">Предметы и спецтемы</div>
-      <div class="grid-2">
-        ${ALL_TOPICS.map(t => {
-          const c = counts[t] || 0;
-          return `<button class="subj-tile" data-topic="${esc(t)}" ${c ? '' : 'disabled'}>
-            <div class="subj-name">${esc(t)}</div>
-            <div class="row-between">
-              <span class="xs muted tabular">${c} вопр.</span>
-              ${accPill(t)}
-            </div>
-          </button>`;
-        }).join('')}
-      </div>
-    `;
+    $('appMain').innerHTML = hwHtml
+      + '<div class="stack">'
+      + '<button class="quick-card" id="btnQuickBlitz">'
+      + '<div class="row" style="flex-wrap:nowrap"><div class="quick-icon" style="background:var(--amber-bg);color:var(--amber)">⚡</div>'
+      + '<div><div class="fw7">⚡ Блицы</div><div class="xs muted">13 вопросов · 60с · пропуск с возвратом · ' + APP.db.blitzes.length + ' шт.</div></div></div>'
+      + (accPill('Блицы') || '<span class="muted">›</span>')
+      + '</button>'
+      + '<button class="quick-card" id="btnQuickFilter">'
+      + '<div class="row" style="flex-wrap:nowrap"><div class="quick-icon" style="background:var(--blue-bg);color:var(--blue)">🎯</div>'
+      + '<div><div class="fw7">🎯 Капитанский фильтр</div><div class="xs muted">Выбрать 7 из 10 · таймер 30с · ' + APP.db.filters.length + ' шт.</div></div></div>'
+      + (accPill('Капитанский фильтр') || '<span class="muted">›</span>')
+      + '</button>'
+      + '</div>'
+      + '<div class="sm fw6 muted" style="padding:4px 2px 0">Предметы и спецтемы</div>'
+      + '<div class="grid-2">' + tilesHtml + '</div>';
 
     if (APP.hw) {
       $('btnDismissHw').onclick = () => { APP.hw = null; render(); };
@@ -1053,38 +994,34 @@ select option { background: var(--card); color: var(--text); }
     $('btnQuickBlitz').onclick = () => {
       const list = APP.db.blitzes;
       if (!list.length) { toast('Нет блицев в базе'); return; }
-      openSheet(`
-        <div class="fw7" style="font-size:17px;margin-bottom:12px">⚡ Выберите блиц</div>
-        <div class="stack">
-          <button class="btn btn-primary btn-full" id="shRandBlitz">🎲 Случайный блиц</button>
-          ${list.map((b, i) => `<button class="btn btn-full" style="justify-content:space-between" data-pickb="${i}">
-            <span>«${esc(b.anchor)}»</span>
-            <span class="xs muted">${esc(b.subject)} · ${b.questions.length}</span>
-          </button>`).join('')}
-        </div>
-      `);
+      openSheet(
+        '<div class="fw7" style="font-size:17px;margin-bottom:12px">⚡ Выберите блиц</div>'
+        + '<div class="stack">'
+        + '<button class="btn btn-primary btn-full" id="shRandBlitz">🎲 Случайный блиц</button>'
+        + list.map((b, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickb="' + i + '"><span>«' + esc(b.anchor) + '»</span><span class="xs muted">' + esc(b.subject) + ' · ' + b.questions.length + '</span></button>').join('')
+        + '</div>'
+      );
       $('shRandBlitz').onclick = () => { closeSheet(); startBlitzSession(list[Math.floor(Math.random() * list.length)]); };
-      document.querySelectorAll('[data-pickb]').forEach(b => b.onclick = () => { closeSheet(); startBlitzSession(list[+b.dataset.pickb]); });
+      document.querySelectorAll('[data-pickb]').forEach(b => {
+        b.onclick = () => { closeSheet(); startBlitzSession(list[+b.dataset.pickb]); };
+      });
     };
 
     $('btnQuickFilter').onclick = () => {
       const list = APP.db.filters;
       if (!list.length) { toast('Нет фильтров в базе'); return; }
-      openSheet(`
-        <div class="fw7" style="font-size:17px;margin-bottom:12px">🎯 Капитанский фильтр</div>
-        <div class="stack">
-          <button class="btn btn-primary btn-full" id="shRandFilt">🎲 Случайный фильтр</button>
-          ${list.map((f, i) => `<button class="btn btn-full" style="justify-content:space-between" data-pickf="${i}">
-            <span>${esc(f.title)}</span>
-            <span class="xs muted">7 из 10</span>
-          </button>`).join('')}
-        </div>
-      `);
+      openSheet(
+        '<div class="fw7" style="font-size:17px;margin-bottom:12px">🎯 Капитанский фильтр</div>'
+        + '<div class="stack">'
+        + '<button class="btn btn-primary btn-full" id="shRandFilt">🎲 Случайный фильтр</button>'
+        + list.map((f, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickf="' + i + '"><span>' + esc(f.title) + '</span><span class="xs muted">7 из 10</span></button>').join('')
+        + '</div>'
+      );
       $('shRandFilt').onclick = () => { closeSheet(); startFilterSession([list[Math.floor(Math.random() * list.length)]]); };
-      document.querySelectorAll('[data-pickf]').forEach(b => b.onclick = () => { closeSheet(); startFilterSession([list[+b.dataset.pickf]]); });
+      document.querySelectorAll('[data-pickf]').forEach(b => {
+        b.onclick = () => { closeSheet(); startFilterSession([list[+b.dataset.pickf]]); };
+      });
     };
-
-    $('btnQuickMix').onclick = () => startQuestionSession('Быстрый микс', APP.db.questions, { count: 10 });
 
     document.querySelectorAll('[data-topic]').forEach(btn => {
       btn.onclick = () => openSubjectSheet(btn.dataset.topic);
@@ -1092,50 +1029,36 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function openSubjectSheet(topic) {
-    const items = APP.db.questions.filter(q => q.subject === topic);
+    const items = topic === 'Микс' ? APP.db.questions : APP.db.questions.filter(q => q.subject === topic);
     let selCount = Math.min(10, items.length);
-    let useGuide = APP.user.guide30;
 
     function drawSheet() {
-      const counts = [5, 10, 15, items.length].filter((v, i, a) => v <= items.length && a.indexOf(v) === i);
-      openSheet(`
-        <div class="row-between" style="margin-bottom:12px">
-          <div>
-            <div class="fw7" style="font-size:17px">${esc(topic)}</div>
-            <div class="xs muted">Доступно вопросов: ${items.length}</div>
-          </div>
-          ${accPill(topic)}
-        </div>
-        <div class="xs muted fw6" style="margin-bottom:6px">Количество вопросов</div>
-        <div class="row" style="margin-bottom:14px">
-          ${counts.map(c => `<button class="btn btn-sm ${selCount === c ? 'btn-primary' : ''}" data-scnt="${c}">${c === items.length ? 'Все (' + c + ')' : c}</button>`).join('')}
-        </div>
-        <div class="switch-row" id="shGuideRow" style="margin-bottom:16px">
-          <div>
-            <div class="sm fw6">Ориентир-таймер 30 сек</div>
-            <div class="xs muted">Показывает темп, но не блокирует ввод</div>
-          </div>
-          <div class="switch ${useGuide ? 'on' : ''}"></div>
-        </div>
-        <div class="stack">
-          <button class="btn btn-primary btn-full" id="shStartSubj">Начать тренировку</button>
-          <button class="btn btn-full" id="shCopyHw">🔗 Скопировать ссылку-задание</button>
-        </div>
-      `);
-      document.querySelectorAll('[data-scnt]').forEach(b => b.onclick = () => { selCount = +b.dataset.scnt; drawSheet(); });
-      $('shGuideRow').onclick = () => { useGuide = !useGuide; APP.user.guide30 = useGuide; saveUser(); drawSheet(); };
-      $('shStartSubj').onclick = () => { closeSheet(); startQuestionSession(topic, items, { count: selCount, useGuide }); };
-      $('shCopyHw').onclick = () => {
-        const base = window.location.href.split('?')[0].split('#')[0];
-        const url = `${base}?mode=subject&topic=${encodeURIComponent(topic)}&count=${selCount}`;
-        copyText(url);
+      const opts = [5, 10, 20, items.length].filter((v, i, a) => v <= items.length && a.indexOf(v) === i);
+      openSheet(
+        '<div class="row-between" style="margin-bottom:12px">'
+        + '<div><div class="fw7" style="font-size:17px">' + esc(topic) + '</div>'
+        + '<div class="xs muted">Доступно вопросов: ' + items.length + '</div></div>'
+        + accPill(topic)
+        + '</div>'
+        + '<div class="xs muted fw6" style="margin-bottom:8px">Количество вопросов</div>'
+        + '<div class="row" style="margin-bottom:16px">'
+        + opts.map(c => '<button class="btn btn-sm ' + (selCount === c ? 'btn-primary' : '') + '" data-scnt="' + c + '">' + (c === items.length ? 'Все (' + c + ')' : c) + '</button>').join('')
+        + '</div>'
+        + '<button class="btn btn-primary btn-full" id="shStartSubj">Начать тренировку</button>'
+      );
+      document.querySelectorAll('[data-scnt]').forEach(b => {
+        b.onclick = () => { selCount = +b.dataset.scnt; drawSheet(); };
+      });
+      $('shStartSubj').onclick = () => {
+        closeSheet();
+        startQuestionSession(topic, items, { count: selCount });
       };
     }
     drawSheet();
   }
 
   /* =====================================================================
-   * 8. ACTIVE SESSION RENDERING (QUESTIONS / BLITZ / FILTERS)
+   * 9. ACTIVE SESSIONS (QUESTIONS / BLITZ / FILTERS)
    * ===================================================================== */
   function renderSession() {
     const ses = APP.session;
@@ -1149,23 +1072,25 @@ select option { background: var(--card); color: var(--text); }
     if (ses.view === 'summary') {
       stopTimer();
       const ok = ses.statuses.filter(x => x === 'ok').length;
-      const pct = Math.round((ok / ses.items.length) * 100);
+      const pct = ses.items.length ? Math.round((ok / ses.items.length) * 100) : 0;
       const avg = ses.times.length ? Math.round(ses.times.reduce((a, b) => a + b, 0) / ses.times.length) : 0;
       const missed = ses.items.filter((_, i) => ses.statuses[i] !== 'ok');
 
-      main.innerHTML = `<div class="card stack">
-        <div class="row-between">
-          <span class="pill ${pct >= 80 ? 'pill-emerald' : pct >= 60 ? 'pill-amber' : 'pill-rose'}">${pct}% точность</span>
-          ${avg ? `<span class="pill pill-muted tabular">Среднее время: ${avg}с</span>` : ''}
-        </div>
-        <div class="fw7 tabular" style="font-size:28px">${ok} из ${ses.items.length}</div>
-        <div class="sm muted">${esc(ses.title)}</div>
-        <div class="stack" style="margin-top:6px">
-          ${missed.length ? `<button class="btn btn-amber-soft btn-full" id="btnRetryMissed">Повторить ошибки сессии (${missed.length})</button>` : ''}
-          <button class="btn btn-primary btn-full" id="btnFinishSes">Готово</button>
-        </div>
-      </div>`;
-      if (missed.length) $('btnRetryMissed').onclick = () => startQuestionSession(ses.title + ' (ошибки)', missed, { useGuide: ses.useGuide, isMistakes: ses.isMistakes });
+      main.innerHTML = '<div class="card stack">'
+        + '<div class="row-between">'
+        + '<span class="pill ' + (pct >= 80 ? 'pill-emerald' : pct >= 60 ? 'pill-amber' : 'pill-rose') + '">' + pct + '% точность</span>'
+        + (avg ? '<span class="pill pill-muted tabular">Среднее время: ' + avg + 'с</span>' : '')
+        + '</div>'
+        + '<div class="fw7 tabular" style="font-size:28px">' + ok + ' из ' + ses.items.length + '</div>'
+        + '<div class="sm muted">' + esc(ses.title) + '</div>'
+        + '<div class="stack" style="margin-top:6px">'
+        + (missed.length ? '<button class="btn btn-amber-soft btn-full" id="btnRetryMissed">Повторить ошибки сессии (' + missed.length + ')</button>' : '')
+        + '<button class="btn btn-primary btn-full" id="btnFinishSes">Готово</button>'
+        + '</div></div>';
+
+      if (missed.length) {
+        $('btnRetryMissed').onclick = () => startQuestionSession(ses.title + ' (ошибки)', missed, { isMistakes: ses.isMistakes });
+      }
       $('btnFinishSes').onclick = () => { APP.session = null; render(); };
       return;
     }
@@ -1174,60 +1099,61 @@ select option { background: var(--card); color: var(--text); }
     const item = ses.items[qi];
     const doneCount = ses.items.length - ses.queue.length;
     const isRepeat = ses.passCount[qi] > 0;
-    const needUnits = /единиц|знак/i.test(item.text + ' ' + item.note);
     const mInfo = APP.user.mistakes[item.id];
 
     let anagramHtml = '';
     if (item.kind === 'anagram' && item.scrambled) {
-      const letters = (ses.phase === 'checked' ? item.answer.replace(/[^А-ЯЁа-яёA-Za-z]/g, '').toUpperCase() : item.scrambled).split('');
-      anagramHtml = `<div class="anagram-row">${letters.map(c => `<div class="anagram-tile ${ses.phase === 'checked' ? 'solved' : ''}">${esc(c)}</div>`).join('')}</div>`;
+      const rawLetters = ses.phase === 'checked'
+        ? item.answer.replace(/[^А-ЯЁа-яёA-Za-z]/g, '').toUpperCase()
+        : item.scrambled;
+      anagramHtml = '<div class="anagram-row">'
+        + rawLetters.split('').map(c => '<div class="anagram-tile ' + (ses.phase === 'checked' ? 'solved' : '') + '">' + esc(c) + '</div>').join('')
+        + '</div>';
     }
 
-    main.innerHTML = `<div class="card">
-      <div class="row-between" style="margin-bottom:10px">
-        <button class="btn btn-sm" id="btnExitSes">✕ Выйти</button>
-        <span class="xs muted fw6 tabular">${doneCount + 1} / ${ses.items.length}</span>
-        ${ses.useGuide ? `<span class="pill pill-emerald tabular" id="guideLbl">30с</span>` : `<span class="pill pill-muted">Без тайм.</span>`}
-      </div>
-      ${ses.useGuide ? `<div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>` : ''}
+    let actionHtml = '';
+    if (ses.phase === 'input') {
+      actionHtml = '<div class="stack" style="margin-top:14px">'
+        + '<input type="text" id="soloInp" placeholder="Введите ответ и нажмите Enter..." value="' + esc(ses.userInput) + '" autocomplete="off">'
+        + '<button class="btn btn-primary btn-full" id="btnCheckAns">Проверить ответ</button>'
+        + '<div class="grid-2">'
+        + '<button class="btn btn-amber-soft" id="btnSkipQ">↻ Пропустить</button>'
+        + (item.hint && !ses.showHint ? '<button class="btn" id="btnShowHint">💡 Подсказка</button>' : '<button class="btn" id="btnRevealAns">Показать ответ</button>')
+        + '</div>'
+        + (item.hint && !ses.showHint ? '<button class="btn btn-sm" id="btnRevealAns" style="border:none;background:transparent;color:var(--muted)">Показать ответ сразу</button>' : '')
+        + '</div>';
+    } else {
+      actionHtml = '<div class="box box-ans">'
+        + '<div class="row-between" style="margin-bottom:6px">'
+        + '<span class="xs muted">Ваш ответ: <b style="color:var(--text)">' + esc(ses.userInput || '—') + '</b></span>'
+        + '<span class="pill ' + (ses.matchOk ? 'pill-emerald' : 'pill-amber') + '">' + (ses.matchOk ? 'Совпадает' : 'Сверьте вручную') + '</span>'
+        + '</div>'
+        + '<div class="fw7" style="font-size:17px;color:var(--emerald)">' + esc(item.answer) + '</div>'
+        + (item.note ? '<div class="sm muted" style="margin-top:6px">' + esc(item.note) + '</div>' : '')
+        + '</div>'
+        + '<div class="grid-2" style="margin-top:14px">'
+        + '<button class="btn btn-emerald" id="btnMarkOk">' + (ses.matchOk ? '✓ Верно' : '✓ Засчитать мой ответ') + '</button>'
+        + '<button class="btn btn-rose-soft" id="btnMarkBad">✕ Ошибка</button>'
+        + '</div>';
+    }
 
-      <div class="row">
-        <span class="pill pill-muted">${esc(item.subject)}</span>
-        ${isRepeat ? `<span class="pill pill-amber">↻ Повтор</span>` : ''}
-        ${ses.isMistakes && mInfo ? `<span class="pill pill-blue">Серия: ${mInfo.streak}/2</span>` : ''}
-        ${needUnits ? `<span class="pill pill-rose">Не забудь единицы / знак</span>` : ''}
-      </div>
-
-      ${anagramHtml}
-      <div class="q-body">${esc(item.text)}</div>
-
-      ${ses.showHint && item.hint ? `<div class="box box-hint sm"><b>Подсказка:</b> ${esc(item.hint)}</div>` : ''}
-
-      ${ses.phase === 'input' ? `
-        <div class="stack" style="margin-top:14px">
-          <input type="text" id="soloInp" placeholder="Введите ответ..." value="${esc(ses.userInput)}" autocomplete="off">
-          <button class="btn btn-primary btn-full" id="btnCheckAns">Проверить ответ</button>
-          <div class="grid-2">
-            <button class="btn btn-amber-soft" id="btnSkipQ">↻ Пропустить</button>
-            ${item.hint && !ses.showHint ? `<button class="btn" id="btnShowHint">💡 Подсказка</button>` : `<button class="btn" id="btnRevealAns">Показать ответ</button>`}
-          </div>
-          ${item.hint && !ses.showHint ? `<button class="btn btn-sm" id="btnRevealAns" style="border:none;background:transparent;color:var(--muted)">Показать ответ сразу</button>` : ''}
-        </div>
-      ` : `
-        <div class="box box-ans">
-          <div class="row-between" style="margin-bottom:6px">
-            <span class="xs muted">Ваш ответ: <b style="color:var(--text)">${esc(ses.userInput || '—')}</b></span>
-            <span class="pill ${ses.matchOk ? 'pill-emerald' : 'pill-amber'}">${ses.matchOk ? 'Похоже на верный' : 'Сверьте вручную'}</span>
-          </div>
-          <div class="fw7" style="font-size:17px;color:var(--emerald)">${esc(item.answer)}</div>
-          ${item.note ? `<div class="sm muted" style="margin-top:6px">${esc(item.note)}</div>` : ''}
-        </div>
-        <div class="grid-2" style="margin-top:14px">
-          <button class="btn btn-emerald" id="btnMarkOk">✓ Засчитать верно</button>
-          <button class="btn btn-rose-soft" id="btnMarkBad">✕ Ошибка</button>
-        </div>
-      `}
-    </div>`;
+    main.innerHTML = '<div class="card">'
+      + '<div class="row-between" style="margin-bottom:10px">'
+      + '<button class="btn btn-sm" id="btnExitSes">✕ Выйти</button>'
+      + '<span class="xs muted fw6 tabular">' + (doneCount + 1) + ' / ' + ses.items.length + '</span>'
+      + '<span class="pill pill-emerald tabular" id="guideLbl">30с</span>'
+      + '</div>'
+      + '<div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>'
+      + '<div class="row">'
+      + '<span class="pill pill-muted">' + esc(item.subject) + '</span>'
+      + (isRepeat ? '<span class="pill pill-amber">↻ Повтор пропущенного</span>' : '')
+      + (ses.isMistakes && mInfo ? '<span class="pill pill-blue">Серия: ' + mInfo.streak + '/2</span>' : '')
+      + '</div>'
+      + anagramHtml
+      + '<div class="q-body">' + esc(item.text) + '</div>'
+      + (ses.showHint && item.hint ? '<div class="box box-hint sm"><b>Подсказка:</b> ' + esc(item.hint) + '</div>' : '')
+      + actionHtml
+      + '</div>';
 
     $('btnExitSes').onclick = () => { stopTimer(); APP.session = null; render(); };
 
@@ -1244,25 +1170,35 @@ select option { background: var(--card); color: var(--text); }
       $('btnRevealAns').onclick = doCheck;
       if ($('btnShowHint')) $('btnShowHint').onclick = () => { ses.showHint = true; render(); };
       $('btnSkipQ').onclick = () => {
+        addMistake(item.id);
         if (ses.queue.length === 1) {
           toast('Это последний вопрос — проверьте или откройте ответ');
           return;
         }
         ses.passCount[qi]++;
         ses.queue.push(ses.queue.shift());
-        ses.userInput = ''; ses.showHint = false; ses.qStart = Date.now();
+        ses.userInput = '';
+        ses.showHint = false;
+        ses.qStart = Date.now();
         render();
         setTimeout(() => { const i = $('soloInp'); if (i) i.focus(); }, 30);
       };
       const inp = $('soloInp');
-      if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doCheck(); } };
+      if (inp) {
+        inp.onkeydown = e => {
+          if (e.key === 'Enter') { e.preventDefault(); doCheck(); }
+        };
+      }
     } else {
       const finishQ = isOk => {
         ses.statuses[qi] = isOk ? 'ok' : 'miss';
         ses.times.push(ses.lastElapsed || 1);
-        recordAttempt(item.subject, isOk, ses.lastElapsed || 1, item.id, ses.isMistakes);
+        recordQuestionAttempt(item.subject, isOk, ses.lastElapsed || 1, item.id, ses.isMistakes);
         ses.queue.shift();
-        ses.phase = 'input'; ses.userInput = ''; ses.showHint = false; ses.qStart = Date.now();
+        ses.phase = 'input';
+        ses.userInput = '';
+        ses.showHint = false;
+        ses.qStart = Date.now();
         if (!ses.queue.length) ses.view = 'summary';
         render();
         if (ses.view === 'running') setTimeout(() => { const i = $('soloInp'); if (i) i.focus(); }, 30);
@@ -1273,21 +1209,17 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function renderBlitzSession(ses) {
-    const main = $('appMain'), bl = ses.blitz;
+    const main = $('appMain');
+    const bl = ses.blitz;
+
     if (ses.blitzIntro) {
-      main.innerHTML = `<div class="card stack" style="text-align:center;padding:28px 18px">
-        <div class="xs muted fw6" style="text-transform:uppercase;letter-spacing:0.1em">Слово-тема блица · ${esc(bl.subject)}</div>
-        <div class="fw7" style="font-size:36px;color:var(--amber);margin:6px 0">«${esc(bl.anchor)}»</div>
-        <div class="sm muted">${bl.questions.length} вопросов · пропуск возвращает вопрос в конец</div>
-        <div class="row" style="justify-content:center;margin:10px 0">
-          <button class="btn btn-sm ${ses.blitzDur === 60 ? 'btn-primary' : ''}" id="blDur60">60 сек</button>
-          <button class="btn btn-sm ${ses.blitzDur === 90 ? 'btn-primary' : ''}" id="blDur90">90 сек</button>
-        </div>
-        <button class="btn btn-primary btn-full" id="btnStartBlitz">Начать блиц</button>
-        <button class="btn btn-sm" id="btnExitSes" style="border:none;background:transparent;color:var(--muted)">Назад</button>
-      </div>`;
-      $('blDur60').onclick = () => { ses.blitzDur = 60; ses.blitzRem = 60; render(); };
-      $('blDur90').onclick = () => { ses.blitzDur = 90; ses.blitzRem = 90; render(); };
+      main.innerHTML = '<div class="card stack" style="text-align:center;padding:28px 18px">'
+        + '<div class="xs muted fw6" style="text-transform:uppercase;letter-spacing:0.1em">Слово-якорь блица · ' + esc(bl.subject) + '</div>'
+        + '<div class="fw7" style="font-size:36px;color:var(--amber);margin:6px 0">«' + esc(bl.anchor) + '»</div>'
+        + '<div class="sm muted">' + bl.questions.length + ' вопросов · пропуск возвращает вопрос в конец</div>'
+        + '<button class="btn btn-primary btn-full" id="btnStartBlitz" style="margin-top:10px">Начать блиц (60с)</button>'
+        + '<button class="btn btn-sm" id="btnExitSes" style="border:none;background:transparent;color:var(--muted)">Назад</button>'
+        + '</div>';
       $('btnExitSes').onclick = () => { stopTimer(); APP.session = null; render(); };
       $('btnStartBlitz').onclick = () => {
         ses.blitzIntro = false;
@@ -1302,71 +1234,73 @@ select option { background: var(--card); color: var(--text); }
     if (ses.view === 'summary') {
       stopTimer();
       const ok = ses.statuses.filter(x => x === 'ok').length;
+      const total = bl.questions.length;
+      const pct = total ? Math.round((ok / total) * 100) : 0;
+
       if (!ses.recorded) {
         ses.recorded = true;
-        const pctOk = ok >= 7;
-        recordAttempt('Блицы', pctOk, ses.blitzDur - Math.round(ses.blitzRem || 0), null, false);
+        const spent = Math.max(1, ses.blitzDur - Math.round(ses.blitzRem || 0));
+        recordPartialSession('Блицы', ok, total, spent);
       }
-      main.innerHTML = `<div class="card stack">
-        <div class="row-between">
-          <span class="fw7" style="font-size:20px">Итог блица: ${ok} / ${bl.questions.length}</span>
-          <span class="pill pill-amber">«${esc(bl.anchor)}»</span>
-        </div>
-        <div class="stack" style="gap:6px">
-          ${bl.questions.map((it, i) => `
-            <div class="box" style="margin:0;padding:10px 12px">
-              <div class="row-between">
-                <span class="xs muted fw6">Вопрос ${i + 1}</span>
-                <span class="pill ${ses.statuses[i] === 'ok' ? 'pill-emerald' : ses.statuses[i] === 'miss' ? 'pill-rose' : 'pill-muted'}">
-                  ${ses.statuses[i] === 'ok' ? '✓ Верно' : ses.statuses[i] === 'miss' ? '✕ Мимо' : '—'}
-                </span>
-              </div>
-              <div class="sm" style="margin:4px 0">${esc(it.q)}</div>
-              <div class="sm fw6" style="color:var(--emerald)">${esc(it.a)}</div>
-            </div>
-          `).join('')}
-        </div>
-        <button class="btn btn-primary btn-full" id="btnFinishSes">Готово</button>
-      </div>`;
+
+      const listHtml = bl.questions.map((it, i) => {
+        const st = ses.statuses[i];
+        const cls = st === 'ok' ? 'pill-emerald' : st === 'miss' ? 'pill-rose' : 'pill-muted';
+        const lbl = st === 'ok' ? '✓ Верно' : st === 'miss' ? '✕ Мимо' : '—';
+        return '<div class="box" style="margin:0;padding:10px 12px">'
+          + '<div class="row-between"><span class="xs muted fw6">Вопрос ' + (i + 1) + '</span><span class="pill ' + cls + '">' + lbl + '</span></div>'
+          + '<div class="sm" style="margin:4px 0">' + esc(it.q) + '</div>'
+          + '<div class="sm fw6" style="color:var(--emerald)">' + esc(it.a) + '</div>'
+          + '</div>';
+      }).join('');
+
+      main.innerHTML = '<div class="card stack">'
+        + '<div class="row-between"><span class="fw7" style="font-size:20px">Итог: ' + ok + ' / ' + total + ' (' + pct + '%)</span>'
+        + '<span class="pill pill-amber">«' + esc(bl.anchor) + '»</span></div>'
+        + '<div class="stack" style="gap:6px">' + listHtml + '</div>'
+        + '<button class="btn btn-primary btn-full" id="btnFinishSes">Готово</button>'
+        + '</div>';
       $('btnFinishSes').onclick = () => { APP.session = null; render(); };
       return;
     }
 
-    const qi = ses.queue[0], item = ses.items[qi];
+    const qi = ses.queue[0];
+    const item = ses.items[qi];
     const s = Math.ceil(ses.blitzRem);
     const tTxt = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
-    main.innerHTML = `<div class="card">
-      <div class="row-between" style="margin-bottom:10px">
-        <button class="btn btn-sm" id="btnExitSes">✕</button>
-        <span class="sm fw6">«${esc(bl.anchor)}»</span>
-        <span class="pill pill-blue tabular" id="sesTimerLbl">${tTxt}</span>
-      </div>
-      <div class="dots">
-        ${ses.statuses.map((st, i) => `<div class="dot-num ${i === qi ? 'cur' : st}">${i + 1}</div>`).join('')}
-      </div>
-      ${ses.passCount[qi] > 0 ? `<div style="margin-bottom:6px"><span class="pill pill-amber">↻ Повтор пропущенного</span></div>` : ''}
-      <div class="q-body">${esc(item.q)}</div>
+    const dotsHtml = ses.statuses.map((st, i) => '<div class="dot-num ' + (i === qi ? 'cur' : st) + '">' + (i + 1) + '</div>').join('');
 
-      ${ses.phase === 'input' ? `
-        <div class="stack">
-          <input type="text" id="soloInp" placeholder="Быстрый ответ..." value="${esc(ses.userInput)}" autocomplete="off">
-          <div class="grid-2">
-            <button class="btn btn-primary" id="btnCheckAns">Проверить</button>
-            <button class="btn btn-amber-soft" id="btnSkipQ">↻ Пропустить</button>
-          </div>
-        </div>
-      ` : `
-        <div class="box box-ans">
-          <div class="xs muted" style="margin-bottom:4px">Ваш ответ: <b style="color:var(--text)">${esc(ses.userInput || '—')}</b></div>
-          <div class="fw7" style="font-size:17px;color:var(--emerald)">${esc(item.a)}</div>
-        </div>
-        <div class="grid-2" style="margin-top:12px">
-          <button class="btn btn-emerald" id="btnMarkOk">✓ Верно</button>
-          <button class="btn btn-rose-soft" id="btnMarkBad">✕ Мимо</button>
-        </div>
-      `}
-    </div>`;
+    let actionHtml = '';
+    if (ses.phase === 'input') {
+      actionHtml = '<div class="stack">'
+        + '<input type="text" id="soloInp" placeholder="Быстрый ответ..." value="' + esc(ses.userInput) + '" autocomplete="off">'
+        + '<div class="grid-2">'
+        + '<button class="btn btn-primary" id="btnCheckAns">Проверить</button>'
+        + '<button class="btn btn-amber-soft" id="btnSkipQ">↻ Пропустить</button>'
+        + '</div></div>';
+    } else {
+      actionHtml = '<div class="box box-ans">'
+        + '<div class="xs muted" style="margin-bottom:4px">Ваш ответ: <b style="color:var(--text)">' + esc(ses.userInput || '—') + '</b></div>'
+        + '<div class="fw7" style="font-size:17px;color:var(--emerald)">' + esc(item.a) + '</div>'
+        + '</div>'
+        + '<div class="grid-2" style="margin-top:12px">'
+        + '<button class="btn btn-emerald" id="btnMarkOk">' + (ses.matchOk ? '✓ Верно' : '✓ Засчитать') + '</button>'
+        + '<button class="btn btn-rose-soft" id="btnMarkBad">✕ Мимо</button>'
+        + '</div>';
+    }
+
+    main.innerHTML = '<div class="card">'
+      + '<div class="row-between" style="margin-bottom:10px">'
+      + '<button class="btn btn-sm" id="btnExitSes">✕</button>'
+      + '<span class="sm fw6">«' + esc(bl.anchor) + '»</span>'
+      + '<span class="pill pill-blue tabular" id="sesTimerLbl">' + tTxt + '</span>'
+      + '</div>'
+      + '<div class="dots">' + dotsHtml + '</div>'
+      + (ses.passCount[qi] > 0 ? '<div style="margin-bottom:6px"><span class="pill pill-amber">↻ Повтор пропущенного</span></div>' : '')
+      + '<div class="q-body">' + esc(item.q) + '</div>'
+      + actionHtml
+      + '</div>';
 
     $('btnExitSes').onclick = () => { stopTimer(); APP.session = null; render(); };
 
@@ -1389,12 +1323,17 @@ select option { background: var(--card); color: var(--text); }
         setTimeout(() => { const i = $('soloInp'); if (i) i.focus(); }, 30);
       };
       const inp = $('soloInp');
-      if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doCheck(); } };
+      if (inp) {
+        inp.onkeydown = e => {
+          if (e.key === 'Enter') { e.preventDefault(); doCheck(); }
+        };
+      }
     } else {
       const nextB = isOk => {
         ses.statuses[qi] = isOk ? 'ok' : 'miss';
         ses.queue.shift();
-        ses.phase = 'input'; ses.userInput = '';
+        ses.phase = 'input';
+        ses.userInput = '';
         if (!ses.queue.length) ses.view = 'summary';
         render();
         if (ses.view === 'running') setTimeout(() => { const i = $('soloInp'); if (i) i.focus(); }, 30);
@@ -1405,71 +1344,67 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function renderFilterSession(ses) {
-    const main = $('appMain'), f = ses.items[ses.idx];
+    const main = $('appMain');
+    const f = ses.items[ses.idx];
     const sel = ses.sel;
 
     let resHtml = '';
     if (ses.filterChecked) {
       const okSel = sel.filter(i => f.items[i] && f.items[i].isTrue).length;
       const badSel = sel.filter(i => f.items[i] && !f.items[i].isTrue).length;
-      resHtml = `<div class="box box-ans">
-        <div class="fw7" style="color:var(--emerald)">Верно выбрано: ${okSel} из 7 · Ошибок: ${badSel}</div>
-        ${f.checkNote ? `<div class="sm muted" style="margin-top:6px">${esc(f.checkNote)}</div>` : ''}
-      </div>`;
+      resHtml = '<div class="box box-ans">'
+        + '<div class="fw7" style="color:var(--emerald)">Угадано верных: ' + okSel + ' из 7 · Ошибок: ' + badSel + '</div>'
+        + (f.checkNote ? '<div class="sm muted" style="margin-top:6px">' + esc(f.checkNote) + '</div>' : '')
+        + '</div>';
     }
 
-    main.innerHTML = `<div class="card">
-      <div class="row-between" style="margin-bottom:10px">
-        <button class="btn btn-sm" id="btnExitSes">✕ Выйти</button>
-        <span class="pill pill-blue tabular">Выбрано: ${sel.length} / 7</span>
-        <span class="pill pill-emerald tabular" id="guideLbl">30с</span>
-      </div>
-      <div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>
-      <div class="fw6" style="margin-bottom:12px">${esc(f.prompt)}</div>
+    const optsHtml = f.items.map((it, i) => {
+      const isS = sel.includes(i);
+      let cls = isS ? 'sel' : '';
+      let tag = isS ? '<span class="pill pill-blue">✓</span>' : '';
+      if (ses.filterChecked) {
+        if (isS && it.isTrue) { cls = 'res-ok'; tag = '<span class="pill pill-emerald">✓ Верно</span>'; }
+        else if (isS && !it.isTrue) { cls = 'res-bad'; tag = '<span class="pill pill-rose">✕ Ложный</span>'; }
+        else if (!isS && it.isTrue) { cls = 'res-miss'; tag = '<span class="pill pill-amber">Пропущен</span>'; }
+        else { cls = ''; tag = '<span class="xs muted">Ложный</span>'; }
+      }
+      return '<div class="filter-opt ' + cls + '" data-fopt="' + i + '">'
+        + '<span><span class="muted tabular" style="margin-right:8px">' + (i + 1) + '.</span>' + esc(it.text) + '</span>'
+        + tag + '</div>';
+    }).join('');
 
-      <div class="stack" style="gap:8px">
-        ${f.items.map((it, i) => {
-          const isS = sel.includes(i);
-          let cls = isS ? 'sel' : '';
-          let tag = isS ? '<span class="pill pill-blue">✓</span>' : '';
-          if (ses.filterChecked) {
-            if (isS && it.isTrue) { cls = 'res-ok'; tag = '<span class="pill pill-emerald">✓ Верно</span>'; }
-            else if (isS && !it.isTrue) { cls = 'res-bad'; tag = '<span class="pill pill-rose">✕ Ложный</span>'; }
-            else if (!isS && it.isTrue) { cls = 'res-miss'; tag = '<span class="pill pill-amber">Пропущен</span>'; }
-            else { cls = ''; tag = '<span class="xs muted">Ложный</span>'; }
-          }
-          return `<div class="filter-opt ${cls}" data-fopt="${i}">
-            <span><span class="muted tabular" style="margin-right:8px">${i + 1}.</span>${esc(it.text)}</span>
-            ${tag}
-          </div>`;
-        }).join('')}
-      </div>
-
-      ${resHtml}
-
-      <div class="stack" style="margin-top:14px">
-        ${!ses.filterChecked ? `
-          <button class="btn btn-primary btn-full" id="btnChkF" ${sel.length === 7 ? '' : 'disabled'}>Проверить (${sel.length}/7)</button>
-        ` : `
-          <button class="btn btn-primary btn-full" id="btnDoneF">Готово</button>
-        `}
-      </div>
-    </div>`;
+    main.innerHTML = '<div class="card">'
+      + '<div class="row-between" style="margin-bottom:10px">'
+      + '<button class="btn btn-sm" id="btnExitSes">✕ Выйти</button>'
+      + '<span class="pill pill-blue tabular">Выбрано ' + sel.length + ' / 7</span>'
+      + '<span class="pill pill-emerald tabular" id="guideLbl">30с</span>'
+      + '</div>'
+      + '<div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>'
+      + '<div class="fw6" style="margin-bottom:12px">' + esc(f.prompt) + '</div>'
+      + '<div class="stack" style="gap:8px">' + optsHtml + '</div>'
+      + resHtml
+      + '<div class="stack" style="margin-top:14px">'
+      + (!ses.filterChecked
+        ? '<button class="btn btn-primary btn-full" id="btnChkF" ' + (sel.length === 7 ? '' : 'disabled') + '>Проверить (' + sel.length + '/7)</button>'
+        : '<button class="btn btn-primary btn-full" id="btnDoneF">Готово</button>')
+      + '</div></div>';
 
     $('btnExitSes').onclick = () => { stopTimer(); APP.session = null; render(); };
-    document.querySelectorAll('[data-fopt]').forEach(el => el.onclick = () => {
-      if (ses.filterChecked) return;
-      const idx = +el.dataset.fopt;
-      if (ses.sel.includes(idx)) ses.sel = ses.sel.filter(x => x !== idx);
-      else if (ses.sel.length < 7) ses.sel.push(idx);
-      render();
+    document.querySelectorAll('[data-fopt]').forEach(el => {
+      el.onclick = () => {
+        if (ses.filterChecked) return;
+        const idx = +el.dataset.fopt;
+        if (ses.sel.includes(idx)) ses.sel = ses.sel.filter(x => x !== idx);
+        else if (ses.sel.length < 7) ses.sel.push(idx);
+        render();
+      };
     });
     if ($('btnChkF')) {
       $('btnChkF').onclick = () => {
         ses.filterChecked = true;
         const elapsed = Math.max(1, Math.round((Date.now() - ses.qStart) / 1000));
         const okSel = ses.sel.filter(i => f.items[i] && f.items[i].isTrue).length;
-        recordAttempt('Фильтры', okSel >= 6, elapsed, null, false);
+        recordPartialSession('Капитанский фильтр', okSel, 7, elapsed);
         render();
       };
     }
@@ -1477,200 +1412,189 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 9. TAB 2: ОШИБКИ (WORK ON MISTAKES)
+   * 10. TAB 2: ОШИБКИ
    * ===================================================================== */
   function renderMistakesTab() {
     const items = getActiveMistakeItems();
     if (!items.length) {
-      $('appMain').innerHTML = `<div class="card" style="text-align:center;padding:36px 18px">
-        <div style="font-size:36px;margin-bottom:8px">✨</div>
-        <div class="fw7" style="font-size:17px;margin-bottom:6px">Колода ошибок пуста</div>
-        <div class="sm muted">Вопросы, в которых вы ошибётесь, автоматически появятся здесь и уйдут после 2 верных ответов подряд.</div>
-      </div>`;
+      $('appMain').innerHTML = '<div class="card" style="text-align:center;padding:36px 18px">'
+        + '<div style="font-size:36px;margin-bottom:8px">✨</div>'
+        + '<div class="fw7" style="font-size:17px;margin-bottom:6px">Колода ошибок пуста</div>'
+        + '<div class="sm muted">Вопросы с ошибкой, пропуском или временем &gt; 30с попадают сюда автоматически и уходят после 2 верных ответов подряд.</div>'
+        + '</div>';
       return;
     }
 
-    const bySubj = {};
-    items.forEach(q => { bySubj[q.subject] = (bySubj[q.subject] || 0) + 1; });
+    const listHtml = items.map(q => {
+      const st = APP.user.mistakes[q.id] || { streak: 0 };
+      return '<div class="card card-tight stack" style="gap:6px">'
+        + '<div class="row-between"><span class="pill pill-muted">' + esc(q.subject) + '</span>'
+        + '<span class="pill pill-blue tabular">Серия: ' + st.streak + '/2</span></div>'
+        + '<div class="sm">' + esc(q.text) + '</div>'
+        + '<div class="row-between" style="margin-top:4px">'
+        + '<span class="xs muted">Ответ скрыт до тренировки</span>'
+        + '<button class="btn btn-sm" data-dismissm="' + esc(q.id) + '">Убрать</button>'
+        + '</div></div>';
+    }).join('');
 
-    $('appMain').innerHTML = `
-      <div class="card stack">
-        <div class="row-between">
-          <div>
-            <div class="fw7" style="font-size:17px">Работа над ошибками</div>
-            <div class="xs muted">Нужно ответить верно 2 раза подряд, чтобы вопрос ушёл</div>
-          </div>
-          <span class="pill pill-rose tabular">${items.length}</span>
-        </div>
-        <button class="btn btn-primary btn-full" id="btnTrainAllM">Тренировать все ошибки (${items.length})</button>
-        <div class="row">
-          ${Object.entries(bySubj).map(([sub, cnt]) => `<button class="btn btn-sm" data-msub="${esc(sub)}">${esc(sub)} (${cnt})</button>`).join('')}
-        </div>
-      </div>
-
-      <div class="stack">
-        ${items.map(q => {
-          const st = APP.user.mistakes[q.id] || { streak: 0 };
-          return `<div class="card card-tight stack" style="gap:6px">
-            <div class="row-between">
-              <span class="pill pill-muted">${esc(q.subject)}</span>
-              <span class="pill pill-blue tabular">Серия: ${st.streak}/2</span>
-            </div>
-            <div class="sm">${esc(q.text)}</div>
-            <div class="row-between" style="margin-top:4px">
-              <span class="xs muted">Ответ скрыт до тренировки</span>
-              <button class="btn btn-sm" data-dismissm="${esc(q.id)}">Убрать</button>
-            </div>
-          </div>`;
-        }).join('')}
-      </div>
-    `;
+    $('appMain').innerHTML = '<div class="card stack">'
+      + '<div class="row-between"><div><div class="fw7" style="font-size:17px">Работа над ошибками</div>'
+      + '<div class="xs muted">Нужно ответить верно 2 раза подряд, чтобы вопрос ушёл</div></div>'
+      + '<span class="pill pill-rose tabular">' + items.length + '</span></div>'
+      + '<button class="btn btn-primary btn-full" id="btnTrainAllM">Начать работу над ошибками (' + items.length + ')</button>'
+      + '</div>'
+      + '<div class="stack">' + listHtml + '</div>';
 
     $('btnTrainAllM').onclick = () => startQuestionSession('Работа над ошибками', items, { isMistakes: true });
-    document.querySelectorAll('[data-msub]').forEach(b => b.onclick = () => {
-      const sub = b.dataset.msub;
-      startQuestionSession('Ошибки · ' + sub, items.filter(x => x.subject === sub), { isMistakes: true });
-    });
-    document.querySelectorAll('[data-dismissm]').forEach(b => b.onclick = () => {
-      delete APP.user.mistakes[b.dataset.dismissm];
-      saveUser();
-      render();
-      toast('Убрано из ошибок');
+    document.querySelectorAll('[data-dismissm]').forEach(b => {
+      b.onclick = () => {
+        delete APP.user.mistakes[b.dataset.dismissm];
+        saveUser();
+        render();
+        toast('Убрано из ошибок');
+      };
     });
   }
 
   /* =====================================================================
-   * 10. TAB 3: СТАТИСТИКА (PERSONAL TRAFFIC-LIGHT)
+   * 11. TAB 3: СТАТИСТИКА (С ИСПРАВЛЕННЫМ ПОДСЧЁТОМ БЛИЦЕВ И ФИЛЬТРОВ)
    * ===================================================================== */
   function renderStatsTab() {
     const u = APP.user;
     const todayCnt = u.daily[todayKey()] || 0;
 
-    let weekCnt = 0;
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(Date.now() - i * 86400000);
-      const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      weekCnt += (u.daily[k] || 0);
-    }
+    let totalAll = 0;
+    Object.entries(u.stats).forEach(([k, s]) => {
+      if (k === 'Блицы' || k === 'Капитанский фильтр') totalAll += (s.sessions || 0);
+      else totalAll += (s.solved || 0);
+    });
 
-    let totSolved = 0, totOk = 0, totTime = 0;
-    Object.values(u.stats).forEach(s => { totSolved += s.solved; totOk += s.ok; totTime += s.timeSum; });
-    const totPct = totSolved ? Math.round((totOk / totSolved) * 100) : 0;
-    const avgSec = totSolved ? Math.round(totTime / totSolved) : 0;
+    const topics = ['Блицы', 'Капитанский фильтр', ...SUBJECTS_LIST];
+    const rows = topics.map(name => {
+      const st = u.stats[name] || { sessions: 0, solved: 0, ok: 0, timeSum: 0 };
+      const isBlitz = name === 'Блицы';
+      const isFilter = name === 'Капитанский фильтр';
+      const sessions = st.sessions || 0;
+      const solved = st.solved || 0;
+      const ok = st.ok || 0;
 
-    const rows = [...ALL_TOPICS, 'Блицы', 'Фильтры'].map(name => {
-      const st = u.stats[name] || { solved: 0, ok: 0, timeSum: 0 };
-      const pct = st.solved ? Math.round((st.ok / st.solved) * 100) : -1;
-      const avg = st.solved ? Math.round(st.timeSum / st.solved) : 0;
-      return { name, solved: st.solved, ok: st.ok, pct, avg };
+      const pct = solved > 0 ? Math.round((ok / solved) * 100) : -1;
+      const avg = (isBlitz || isFilter)
+        ? (sessions > 0 ? Math.round((st.timeSum || 0) / sessions) : 0)
+        : (solved > 0 ? Math.round((st.timeSum || 0) / solved) : 0);
+
+      let subText = 'Ещё не тренировали';
+      if (solved > 0) {
+        if (isBlitz) subText = 'Блицев: ' + sessions + ' · ' + ok + '/' + solved + ' · ср. ' + avg + 'с';
+        else if (isFilter) subText = 'Фильтров: ' + sessions + ' · ' + ok + '/' + solved + ' · ср. ' + avg + 'с';
+        else subText = 'Решено: ' + solved + ' · ср. ' + avg + 'с';
+      }
+
+      return { name, solved, pct, subText };
     }).sort((a, b) => {
-      if (a.solved && !b.solved) return -1;
-      if (!a.solved && b.solved) return 1;
+      if (a.solved > 0 && b.solved === 0) return -1;
+      if (a.solved === 0 && b.solved > 0) return 1;
       return a.pct - b.pct;
     });
 
-    $('appMain').innerHTML = `
-      <div class="box sm muted" style="margin-top:0">
-        🔒 Личная статистика хранится только на этом устройстве и никуда не отправляется.
-      </div>
+    const rowsHtml = rows.map(r => {
+      const color = r.pct < 0 ? 'var(--border-hi)' : r.pct >= 80 ? 'var(--emerald)' : r.pct >= 60 ? 'var(--amber)' : 'var(--rose)';
+      const pCls = r.pct < 0 ? 'pill-muted' : r.pct >= 80 ? 'pill-emerald' : r.pct >= 60 ? 'pill-amber' : 'pill-rose';
+      return '<div class="card card-tight">'
+        + '<div class="row-between">'
+        + '<div><div class="fw6 sm">' + esc(r.name) + '</div><div class="xs muted tabular">' + esc(r.subText) + '</div></div>'
+        + '<div class="row">'
+        + '<span class="pill ' + pCls + ' tabular">' + (r.pct >= 0 ? r.pct + '%' : '—') + '</span>'
+        + '<button class="btn btn-sm btn-amber-soft" data-boost="' + esc(r.name) + '">Подтянуть</button>'
+        + '</div></div>'
+        + '<div class="prog-track"><div class="prog-bar" style="width:' + (r.pct >= 0 ? r.pct : 0) + '%;background:' + color + '"></div></div>'
+        + '</div>';
+    }).join('');
 
-      <div class="grid-4">
-        <div class="stat-metric"><span class="xs muted">Сегодня</span><span class="stat-val tabular">${todayCnt}</span></div>
-        <div class="stat-metric"><span class="xs muted">За 7 дней</span><span class="stat-val tabular">${weekCnt}</span></div>
-        <div class="stat-metric"><span class="xs muted">Точность</span><span class="stat-val tabular">${totSolved ? totPct + '%' : '—'}</span></div>
-        <div class="stat-metric"><span class="xs muted">Ср. время</span><span class="stat-val tabular">${avgSec ? avgSec + 'с' : '—'}</span></div>
-      </div>
+    $('appMain').innerHTML = '<div class="box sm muted" style="margin-top:0">🔒 Статистика хранится только на этом устройстве и никуда не отправляется.</div>'
+      + '<div class="grid-2">'
+      + '<div class="stat-metric"><span class="xs muted">Решено сегодня</span><span class="stat-val tabular">' + todayCnt + '</span></div>'
+      + '<div class="stat-metric"><span class="xs muted">Всего решено</span><span class="stat-val tabular">' + totalAll + '</span></div>'
+      + '</div>'
+      + '<div class="stack">' + rowsHtml + '</div>'
+      + '<button class="btn ' + (APP.resetStatsStep ? 'btn-rose' : 'btn-rose-soft') + ' btn-full" id="btnResetStats">'
+      + (APP.resetStatsStep ? 'Точно сбросить? Нажмите ещё раз' : 'Сбросить статистику')
+      + '</button>';
 
-      <div class="stack">
-        ${rows.map(r => {
-          const color = r.pct < 0 ? 'var(--border-hi)' : r.pct >= 80 ? 'var(--emerald)' : r.pct >= 60 ? 'var(--amber)' : 'var(--rose)';
-          const pCls = r.pct < 0 ? 'pill-muted' : r.pct >= 80 ? 'pill-emerald' : r.pct >= 60 ? 'pill-amber' : 'pill-rose';
-          const canBoost = r.solved > 0 && r.pct < 75;
-          return `<div class="card card-tight">
-            <div class="row-between">
-              <div>
-                <div class="fw6 sm">${esc(r.name)}</div>
-                <div class="xs muted tabular">${r.solved ? `Решено: ${r.solved} · ср. ${r.avg}с` : 'Ещё не тренировали'}</div>
-              </div>
-              <div class="row">
-                <span class="pill ${pCls} tabular">${r.pct >= 0 ? r.pct + '%' : '—'}</span>
-                ${canBoost ? `<button class="btn btn-sm btn-amber-soft" data-boost="${esc(r.name)}">Подтянуть</button>` : ''}
-              </div>
-            </div>
-            <div class="prog-track"><div class="prog-bar" style="width:${r.pct >= 0 ? r.pct : 0}%;background:${color}"></div></div>
-          </div>`;
-        }).join('')}
-      </div>
-    `;
-
-    document.querySelectorAll('[data-boost]').forEach(b => b.onclick = () => {
-      const name = b.dataset.boost;
-      if (name === 'Блицы') startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
-      else if (name === 'Фильтры') startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
-      else startQuestionSession(name, APP.db.questions.filter(q => q.subject === name), { count: 10 });
+    document.querySelectorAll('[data-boost]').forEach(b => {
+      b.onclick = () => {
+        const name = b.dataset.boost;
+        if (name === 'Блицы') startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
+        else if (name === 'Капитанский фильтр') startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
+        else startQuestionSession(name, APP.db.questions.filter(q => q.subject === name), { count: 10 });
+      };
     });
+
+    $('btnResetStats').onclick = () => {
+      if (!APP.resetStatsStep) {
+        APP.resetStatsStep = true;
+        render();
+        setTimeout(() => { if (APP.resetStatsStep) { APP.resetStatsStep = false; if (APP.nav === 'stats' && !APP.session) render(); } }, 4000);
+        return;
+      }
+      APP.resetStatsStep = false;
+      APP.user.stats = {};
+      APP.user.mistakes = {};
+      APP.user.daily = {};
+      saveUser();
+      render();
+      toast('Статистика сброшена');
+    };
   }
 
   /* =====================================================================
-   * 11. TAB 4: БАЗА, НАСТРОЙКИ И ССЫЛКИ-ЗАДАНИЯ
+   * 12. TAB 4: БАЗА И ГЕНЕРАТОР ССЫЛОК
    * ===================================================================== */
   function renderBaseTab() {
     const db = APP.db;
-    $('appMain').innerHTML = `
-      <div class="card stack">
-        <div class="row-between">
-          <div class="fw7">Статус базы</div>
-          <span class="pill ${APP.onlineLoaded ? 'pill-emerald' : 'pill-muted'}">${esc(APP.dbStatus)}</span>
-        </div>
-        <div class="row">
-          <span class="pill pill-muted tabular">Вопросов: ${db.questions.length}</span>
-          <span class="pill pill-muted tabular">Блицев: ${db.blitzes.length}</span>
-          <span class="pill pill-muted tabular">Фильтров: ${db.filters.length}</span>
-        </div>
-        <div class="stack" style="margin-top:4px">
-          <button class="btn btn-primary btn-full" id="btnImportFile">📂 Загрузить .json с устройства</button>
-          <input type="file" id="inpJsonFile" accept=".json,application/json" hidden>
-          <button class="btn btn-full" id="btnExportDb">⬇ Скачать текущую базу (database.json)</button>
-          ${APP.customRawList.length ? `<button class="btn btn-rose-soft btn-full" id="btnResetCustom">Сбросить локальные импорты (${APP.customRawList.length})</button>` : ''}
-        </div>
-      </div>
+    const subjOpts = SUBJECTS_LIST.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
 
-      <div class="card stack">
-        <div class="fw7">🔗 Создать ссылку-задание</div>
-        <div class="xs muted">Отправьте ссылку в чат команды — при открытии сразу появится кнопка старта этого задания.</div>
-        <select id="hwModeSel">
-          <option value="subject">Конкретный предмет</option>
-          <option value="mix">Быстрый микс</option>
-          <option value="blitz">Случайный блиц</option>
-          <option value="filter">Капитанский фильтр</option>
-          <option value="mistakes">Работа над ошибками</option>
-        </select>
-        <select id="hwTopicSel">
-          ${ALL_TOPICS.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
-        </select>
-        <select id="hwCountSel">
-          <option value="5">5 вопросов</option>
-          <option value="10" selected>10 вопросов</option>
-          <option value="15">15 вопросов</option>
-          <option value="20">20 вопросов</option>
-        </select>
-        <button class="btn btn-blue-soft btn-full" id="btnGenHwLink">Скопировать ссылку-задание</button>
-      </div>
+    $('appMain').innerHTML = '<div class="card stack">'
+      + '<div class="row-between"><div class="fw7">Загруженная база</div>'
+      + '<span class="pill ' + (APP.onlineLoaded ? 'pill-emerald' : 'pill-muted') + '">' + esc(APP.dbStatus) + '</span></div>'
+      + '<div class="row">'
+      + '<span class="pill pill-muted tabular">Вопросов: ' + db.questions.length + '</span>'
+      + '<span class="pill pill-muted tabular">Блицев: ' + db.blitzes.length + '</span>'
+      + '<span class="pill pill-muted tabular">Фильтров: ' + db.filters.length + '</span>'
+      + '</div>'
+      + '<div class="xs muted fw6" style="margin-top:4px">Режим загрузки JSON</div>'
+      + '<div class="seg">'
+      + '<button class="seg-btn ' + (APP.importMode === 'add' ? 'active' : '') + '" id="segAdd">Добавить к текущей</button>'
+      + '<button class="seg-btn ' + (APP.importMode === 'replace' ? 'active' : '') + '" id="segRep">Заменить базу</button>'
+      + '</div>'
+      + '<button class="btn btn-primary btn-full" id="btnUploadJson">📂 Загрузить .json файл</button>'
+      + '<input type="file" id="inpJsonFile" accept=".json,application/json" hidden>'
+      + '<div class="grid-2">'
+      + '<button class="btn" id="btnDownloadDb">⬇ Скачать database.json</button>'
+      + '<button class="btn btn-rose-soft" id="btnResetDemo">Сбросить к демо</button>'
+      + '</div></div>'
 
-      <div class="card stack">
-        <div class="fw7">Настройки</div>
-        <div class="switch-row" id="swSlowMistake">
-          <div>
-            <div class="sm fw6">Добавлять в ошибки при ответе &gt; 30 сек</div>
-            <div class="xs muted">Даже если ответ верный, но вы думали слишком долго</div>
-          </div>
-          <div class="switch ${APP.user.addSlowToMistakes ? 'on' : ''}"></div>
-        </div>
-        <button class="btn btn-rose-soft btn-sm" id="btnResetStats" style="align-self:flex-start;margin-top:4px">Сбросить личную статистику</button>
-      </div>
-    `;
+      + '<div class="card stack">'
+      + '<div class="fw7">🔗 Генератор ссылки-задания</div>'
+      + '<div class="xs muted">Отправьте ссылку команде — откроется сразу выбранный режим.</div>'
+      + '<select id="hwModeSel">'
+      + '<option value="subject">Конкретный предмет</option>'
+      + '<option value="blitz">Случайный блиц</option>'
+      + '<option value="filter">Капитанский фильтр</option>'
+      + '</select>'
+      + '<select id="hwSubjSel">' + subjOpts + '</select>'
+      + '<select id="hwCountSel">'
+      + '<option value="5">5 вопросов</option>'
+      + '<option value="10" selected>10 вопросов</option>'
+      + '<option value="20">20 вопросов</option>'
+      + '</select>'
+      + '<button class="btn btn-blue-soft btn-full" id="btnCopyHwLink">Скопировать ссылку</button>'
+      + '</div>';
 
-    $('btnImportFile').onclick = () => $('inpJsonFile').click();
+    $('segAdd').onclick = () => { APP.importMode = 'add'; render(); };
+    $('segRep').onclick = () => { APP.importMode = 'replace'; render(); };
+
+    $('btnUploadJson').onclick = () => $('inpJsonFile').click();
     $('inpJsonFile').onchange = e => {
       const f = e.target.files[0];
       if (!f) return;
@@ -1679,135 +1603,131 @@ select option { background: var(--card); color: var(--text); }
         try {
           const parsed = JSON.parse(r.result);
           const ext = extractFromAnyJson(parsed);
-          if (!ext.questions.length && !ext.blitzes.length && !ext.filters.length) {
-            toast('В файле не найдено вопросов, блицев или фильтров');
-            return;
+          const tot = ext.questions.length + ext.blitzes.length + ext.filters.length;
+          if (!tot) { toast('В файле не найдено вопросов, блицев или фильтров'); return; }
+          if (APP.importMode === 'replace') {
+            APP.customStore = { mode: 'replace', items: [parsed] };
+            APP.dbStatus = 'Локальный JSON (заменено)';
+          } else {
+            APP.customStore.items.push(parsed);
+            APP.dbStatus = APP.onlineLoaded ? 'Онлайн + локальный JSON' : 'Демо + локальный JSON';
           }
-          APP.customRawList.push(parsed);
-          sSet(LS_CUSTOM_DB, JSON.stringify(APP.customRawList));
-          rebuildDB(APP.onlineRaw);
+          saveCustomStore();
+          rebuildDB();
           render();
-          toast(`Добавлено: ${ext.questions.length} вопр., ${ext.blitzes.length} бл., ${ext.filters.length} ф.`);
+          toast('Загружено: вопр. ' + ext.questions.length + ', блиц. ' + ext.blitzes.length + ', фильтр. ' + ext.filters.length);
         } catch (err) {
-          toast('Ошибка чтения JSON');
+          toast('Ошибка JSON: ' + err.message);
         }
       };
       r.readAsText(f, 'utf-8');
     };
 
-    $('btnExportDb').onclick = () => {
-      try {
-        const blob = new Blob([JSON.stringify({ archive: APP.db }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'database.json';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        toast('Файл database.json скачан');
-      } catch (e) { toast('Ошибка экспорта'); }
-    };
-
-    if ($('btnResetCustom')) {
-      $('btnResetCustom').onclick = () => {
-        APP.customRawList = [];
-        sRem(LS_CUSTOM_DB);
-        rebuildDB(APP.onlineRaw);
-        render();
-        toast('Локальные импорты сброшены');
+    $('btnDownloadDb').onclick = () => {
+      const payload = {
+        questions: APP.db.questions,
+        blitzes: APP.db.blitzes,
+        filters: APP.db.filters
       };
-    }
-
-    const syncHwFields = () => {
-      const m = $('hwModeSel').value;
-      $('hwTopicSel').style.display = m === 'subject' ? 'block' : 'none';
-      $('hwCountSel').style.display = (m === 'subject' || m === 'mix') ? 'block' : 'none';
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'database.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
     };
-    $('hwModeSel').onchange = syncHwFields;
+
+    $('btnResetDemo').onclick = () => {
+      APP.customStore = { mode: 'add', items: [] };
+      sRem(LS_CUSTOM_DB);
+      APP.dbStatus = APP.onlineLoaded ? 'Общая база database.json' : 'Демо-база';
+      rebuildDB();
+      render();
+      toast('База сброшена к исходной');
+    };
+
+    const modeSel = $('hwModeSel');
+    const subjSel = $('hwSubjSel');
+    const cntSel = $('hwCountSel');
+    const syncHwFields = () => {
+      const isSubj = modeSel.value === 'subject';
+      subjSel.style.display = isSubj ? 'block' : 'none';
+      cntSel.style.display = isSubj ? 'block' : 'none';
+    };
+    modeSel.onchange = syncHwFields;
     syncHwFields();
 
-    $('btnGenHwLink').onclick = () => {
+    $('btnCopyHwLink').onclick = () => {
       const base = window.location.href.split('?')[0].split('#')[0];
-      const m = $('hwModeSel').value;
-      const params = new URLSearchParams({ mode: m });
-      if (m === 'subject') { params.set('topic', $('hwTopicSel').value); params.set('count', $('hwCountSel').value); }
-      else if (m === 'mix') params.set('count', $('hwCountSel').value);
-      copyText(base + '?' + params.toString());
-    };
-
-    $('swSlowMistake').onclick = () => {
-      APP.user.addSlowToMistakes = !APP.user.addSlowToMistakes;
-      saveUser();
-      render();
-    };
-
-    $('btnResetStats').onclick = () => {
-      openSheet(`
-        <div class="fw7" style="font-size:17px;margin-bottom:8px">Сбросить статистику?</div>
-        <div class="sm muted" style="margin-bottom:16px">Вся история ответов и колода ошибок на этом устройстве будут очищены. База вопросов останется.</div>
-        <div class="grid-2">
-          <button class="btn" id="cfmCancel">Отмена</button>
-          <button class="btn btn-rose-soft" id="cfmYes">Сбросить</button>
-        </div>
-      `);
-      $('cfmCancel').onclick = closeSheet;
-      $('cfmYes').onclick = () => {
-        APP.user.stats = {}; APP.user.mistakes = {}; APP.user.daily = {};
-        saveUser(); closeSheet(); render(); toast('Статистика сброшена');
-      };
+      let url = base;
+      if (modeSel.value === 'subject') {
+        url += '?subject=' + encodeURIComponent(subjSel.value) + '&count=' + encodeURIComponent(cntSel.value);
+      } else {
+        url += '?mode=' + encodeURIComponent(modeSel.value);
+      }
+      copyText(url);
     };
   }
 
   /* =====================================================================
-   * 12. URL HOMEWORK PARSER & STARTUP
+   * 13. URL HOMEWORK PARSER & ONLINE DATABASE FETCH
    * ===================================================================== */
   function parseUrlHomework() {
     try {
       const p = new URLSearchParams(window.location.search);
       const mode = p.get('mode');
-      if (!mode) return;
-      const topic = p.get('topic') || '';
+      const subject = p.get('subject') || p.get('topic') || '';
       const count = parseInt(p.get('count') || '10', 10) || 10;
-      if (mode === 'subject' && topic) {
-        APP.hw = { mode, topic, count, label: `Предмет: ${topic}`, desc: `${count} вопросов · Соло-тренировка` };
-      } else if (mode === 'mix') {
-        APP.hw = { mode, count, label: `Быстрый микс`, desc: `${count} случайных вопросов по всем темам` };
+
+      if (subject) {
+        const norm = normSubj(subject);
+        APP.hw = { mode: 'subject', subject: norm, count, label: 'Предмет: ' + norm, desc: count + ' вопросов · Соло-тренировка' };
       } else if (mode === 'blitz') {
-        APP.hw = { mode, label: 'Случайный блиц', desc: '13 вопросов на скорость' };
+        APP.hw = { mode: 'blitz', label: 'Случайный блиц', desc: '13 вопросов · 60 секунд' };
       } else if (mode === 'filter') {
-        APP.hw = { mode, label: 'Капитанский фильтр', desc: 'Выбрать 7 верных пунктов из 10' };
-      } else if (mode === 'mistakes') {
-        APP.hw = { mode, label: 'Работа над ошибками', desc: 'Повторение сложных вопросов из вашей колоды' };
+        APP.hw = { mode: 'filter', label: 'Капитанский фильтр', desc: 'Выбрать 7 верных пунктов из 10' };
       }
     } catch (e) {}
   }
 
   function launchHomework(hw) {
-    if (hw.mode === 'subject') startQuestionSession(hw.topic, APP.db.questions.filter(q => q.subject === hw.topic), { count: hw.count });
-    else if (hw.mode === 'mix') startQuestionSession('Микс по ссылке', APP.db.questions, { count: hw.count });
-    else if (hw.mode === 'blitz') startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
-    else if (hw.mode === 'filter') startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
-    else if (hw.mode === 'mistakes') startQuestionSession('Работа над ошибками', getActiveMistakeItems(), { isMistakes: true });
+    if (hw.mode === 'subject') {
+      startQuestionSession(hw.subject, APP.db.questions.filter(q => q.subject === hw.subject), { count: hw.count });
+    } else if (hw.mode === 'blitz') {
+      startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
+    } else if (hw.mode === 'filter') {
+      startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
+    }
   }
 
   async function tryFetchOnlineDB() {
     try {
-      const res = await fetch('./database.json?v=' + Date.now(), { cache: 'no-store' });
+      const res = await fetch('./database.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const json = await res.json();
       APP.onlineRaw = json;
       APP.onlineLoaded = true;
-      APP.dbStatus = 'Онлайн-база database.json подключена';
-      rebuildDB(json);
+      if (APP.customStore.mode !== 'replace') {
+        APP.dbStatus = 'Общая база database.json';
+      }
+      rebuildDB();
       render();
     } catch (e) {
-      // Running locally or database.json not uploaded yet — silently keep starter DB
+      // Локальный запуск или нет файла — тихо остаёмся на демо-базе
     }
   }
 
-  // Global Nav & Theme bindings
+  /* =====================================================================
+   * 14. INIT
+   * ===================================================================== */
   document.querySelectorAll('.nav-btn').forEach(b => {
-    b.onclick = () => { APP.nav = b.dataset.nav; render(); };
+    b.onclick = () => {
+      APP.nav = b.dataset.nav;
+      APP.resetStatsStep = false;
+      render();
+    };
   });
+
   $('btnTheme').onclick = () => {
     APP.user.theme = APP.user.theme === 'light' ? 'dark' : 'light';
     document.body.classList.toggle('light', APP.user.theme === 'light');
@@ -1815,10 +1735,9 @@ select option { background: var(--card); color: var(--text); }
     saveUser();
   };
 
-  // Init
   loadUser();
-  loadCustomDB();
-  rebuildDB(null);
+  loadCustomStore();
+  rebuildDB();
   parseUrlHomework();
   render();
   tryFetchOnlineDB();

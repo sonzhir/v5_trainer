@@ -224,6 +224,21 @@ select option { background: var(--card); color: var(--text); }
 }
 .seg-btn.active { background: var(--card-2); color: var(--text); }
 
+/* Pool 4-column Switcher */
+.seg-4 {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  background: var(--card); padding: 4px; border-radius: 14px; border: 1px solid var(--border);
+}
+.pool-btn {
+  min-height: 44px; padding: 6px 4px; border: none; border-radius: 10px;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 1px; line-height: 1.15; transition: background 0.15s, color 0.15s;
+}
+.pool-btn:hover { color: var(--text); }
+.pool-btn.active { background: var(--accent); color: var(--accent-text); }
+.pool-btn .pc { font-size: 10.5px; opacity: 0.78; font-weight: 600; }
+
 /* Bottom Nav */
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
@@ -292,12 +307,12 @@ select option { background: var(--card); color: var(--text); }
   <main id="appMain" class="stack"></main>
 </div>
 
-<nav class="bottom-nav" id="bottomNav">
+<nav class="bottom-nav" id="bottomNav" aria-label="Навигация">
   <div class="bottom-nav-inner">
-    <button class="nav-btn active" data-nav="train"><span class="ni">🎯</span><span>Тренировка</span></button>
-    <button class="nav-btn" data-nav="mistakes"><span class="ni">🔁</span><span>Ошибки</span><span class="nav-badge" id="navMistakeBadge" style="display:none">0</span></button>
-    <button class="nav-btn" data-nav="stats"><span class="ni">📊</span><span>Статистика</span></button>
-    <button class="nav-btn" data-nav="base"><span class="ni">📦</span><span>База</span></button>
+    <button class="nav-btn active" data-nav="train" aria-label="Тренировка"><span class="ni">🎯</span><span>Тренировка</span></button>
+    <button class="nav-btn" data-nav="mistakes" aria-label="Ошибки"><span class="ni">🔁</span><span>Ошибки</span><span class="nav-badge" id="navMistakeBadge" style="display:none">0</span></button>
+    <button class="nav-btn" data-nav="stats" aria-label="Статистика"><span class="ni">📊</span><span>Статистика</span></button>
+    <button class="nav-btn" data-nav="base" aria-label="База"><span class="ni">📦</span><span>База</span></button>
   </div>
 </nav>
 
@@ -312,7 +327,7 @@ select option { background: var(--card); color: var(--text); }
   'use strict';
 
   /* =====================================================================
-   * 1. CONSTANTS & HELPERS
+   * 1. CONSTANTS, POOLS & HELPERS
    * ===================================================================== */
   const LS_USER = 'vp_solo_user_v2';
   const LS_CUSTOM_DB = 'vp_solo_custom_db_v2';
@@ -322,6 +337,53 @@ select option { background: var(--card); color: var(--text); }
     'Математика', 'Физика', 'Химия', 'Искусство', 'Краеведение Бурятии',
     'Финансовая грамотность', 'Бурятская культура'
   ];
+
+  const POOL_ORDER = ['new', 'real_2026', 'hits', 'all'];
+  const POOL_META = {
+    new: { id: 'new', label: 'Новые', desc: 'Свежие вопросы и отыгранные пакеты', pill: 'pill-muted' },
+    real_2026: { id: 'real_2026', label: '2025–26', desc: 'Отобранные вопросы реальных игр 2025–2026', pill: 'pill-blue' },
+    hits: { id: 'hits', label: 'Классика', desc: 'Частые повторы редакции (repeat_hits)', pill: 'pill-amber' },
+    all: { id: 'all', label: 'Все', desc: 'Все пулы вместе', pill: 'pill-emerald' }
+  };
+
+  function normPool(raw) {
+    const s = String(raw || '').toLowerCase().trim();
+    if (!s || s === 'new' || s === 'fresh' || s === 'played' || s === 'custom') return 'new';
+    if (s === 'real_2026' || s === 'real2026' || s === 'real_2025' || s === 'real2025' || s === 'real' || s === '2026' || s === '2025' || s === '2025-2026') return 'real_2026';
+    if (s === 'hits' || s === 'hit' || s === 'repeat_hits' || s === 'classic') return 'hits';
+    return 'new';
+  }
+
+  function getPoolFilterValue(raw) {
+    const s = String(raw || '').toLowerCase().trim();
+    if (s === 'all') return 'all';
+    return normPool(s);
+  }
+
+  function poolMatches(itemPool, targetPool) {
+    if (targetPool === 'all') return true;
+    return normPool(itemPool) === targetPool;
+  }
+
+  function getPoolDB(pool) {
+    const target = getPoolFilterValue(pool);
+    return {
+      questions: APP.db.questions.filter(x => poolMatches(x.pool, target)),
+      blitzes: APP.db.blitzes.filter(x => poolMatches(x.pool, target)),
+      filters: APP.db.filters.filter(x => poolMatches(x.pool, target))
+    };
+  }
+
+  function countPoolTotal(pool) {
+    const p = getPoolDB(pool);
+    return p.questions.length + p.blitzes.length + p.filters.length;
+  }
+
+  function poolBadge(poolId) {
+    const id = normPool(poolId);
+    const meta = POOL_META[id] || POOL_META.new;
+    return '<span class="pill ' + meta.pill + '">' + esc(meta.label) + '</span>';
+  }
 
   const $ = id => document.getElementById(id);
   const sGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -392,7 +454,7 @@ select option { background: var(--card); color: var(--text); }
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
   function copyText(text) {
@@ -440,25 +502,26 @@ select option { background: var(--card); color: var(--text); }
   function getDemoRaw() {
     return {
       questions: [
-        { subject: 'История', text: 'В 1709 году по указу Петра I отлили серебряную «награду» весом около 5 кг с изображением 30 сребреников. Для кого предназначался этот «Орден Иуды»?', answer: 'Гетман Иван Мазепа', hint: 'В 1708 году этот гетман перешёл на сторону шведского короля Карла XII.', note: 'Орден Иуды (1709) был изготовлен Петром I как клеймо за измену Мазепы.' },
-        { subject: 'География', text: 'В пустыне Атакама дожди не идут десятилетиями, хотя она вытянута вдоль побережья Тихого океана. Как называется холодное океаническое течение у берегов Южной Америки, препятствующее образованию дождевых облаков?', answer: 'Перуанское течение (течение Гумбольдта)', hint: 'Одно название связано со страной к северу от Чили, другое — с немецким географом.', note: 'Холодная вода охлаждает приземный воздух и не даёт влаге конденсироваться.' },
-        { subject: 'Литература', text: 'В романе М. Ю. Лермонтова «Герой нашего времени» автор намеренно нарушает хронологию событий. Назовите повесть романа, действие которой на самом деле происходит в жизни Печорина раньше остальных.', answer: 'Тамань', hint: 'В этой повести Печорин сталкивается с контрабандистами в приморском городке.', note: 'Хронология: Тамань → Княжна Мери → Фаталист/Бэла → Максим Максимыч.' },
-        { subject: 'Русский язык', text: 'Правильно просклоняйте в творительном падеже (чем?) число 3 794.', answer: 'Тремя тысячами семьюстами девяноста четырьмя', hint: 'В сотнях склоняются обе части, а «девяносто» в косвенных падежах оканчивается на -а.', note: 'Норма: тремя тысячами семьюстами девяноста четырьмя.' },
-        { subject: 'Биология', text: 'Ни клубника, ни малина ягодами не являются. А вот эти два знакомых плода — зелёный с одной крупной «косточкой» и жёлтый тропический на гигантской траве — настоящие ботанические ягоды. Назовите оба плода.', answer: 'Авокадо и банан', hint: 'Из первого готовят гуакамоле, второй ошибочно считают растущим на пальмах.', note: 'Авокадо — односемянная ягода, банан — многосемянная ягода.' },
-        { subject: 'Математика', text: 'Сумма двух чисел равна 12, а их произведение равно 29. Найдите сумму квадратов этих чисел.', answer: '86', hint: 'Раскройте квадрат суммы (x + y)² и выразите x² + y².', note: 'x² + y² = 12² − 2·29 = 144 − 58 = 86.' },
-        { subject: 'Физика', text: 'Два резистора сопротивлением 6 Ом и 3 Ом соединили параллельно и подключили к источнику напряжения 12 В. Какая суммарная сила тока протекает через источник? Обязательно укажите единицу измерения.', answer: '6 А', hint: 'Rобщ = (6·3)/(6+3) = 2 Ом; затем I = U / R.', note: 'Без единицы измерения не засчитывать. I = 12 / 2 = 6 А.' },
-        { subject: 'Химия', text: 'При полном термическом разложении 50 г карбоната кальция (CaCO₃ → CaO + CO₂↑) выделяется углекислый газ. Найдите объём газа при н. у. (M(CaCO₃) = 100 г/моль, Vm = 22,4 л/моль). Обязательно укажите единицу измерения.', answer: '11,2 л', hint: 'n(CaCO₃) = 50 / 100 = 0,5 моль; столько же моль CO₂.', note: 'Без единицы измерения не засчитывать. V = 0,5 · 22,4 = 11,2 л.' },
-        { subject: 'Искусство', text: 'На раме этой знаменитой антивоенной картины 1871 года с пирамидой из черепов художник написал: «Посвящается всем великим завоевателям — прошедшим, настоящим и будущим». Назовите художника и картину.', answer: 'Василий Верещагин, Апофеоз войны', hint: 'Русский художник-баталист, участник Туркестанских походов.', note: 'Хранится в Государственной Третьяковской галерее.' },
-        { subject: 'Краеведение Бурятии', text: 'В 1956 году на Олимпиаде в Мельбурне этот уроженец Улан-Удэ стал первым советским олимпийским чемпионом по боксу. Назовите его имя и фамилию.', answer: 'Владимир Сафронов', hint: 'Завоевал золото в полулёгком весе в Мельбурне в 1956 году.', note: 'Владимир Константинович Сафронов.' },
-        { subject: 'Финансовая грамотность', kind: 'anagram', scrambled: 'НИДВЕДИД', text: 'Расшифруйте финансовый термин и мысленно поясните, что он означает.', answer: 'ДИВИДЕНД', hint: 'Выплата акционерам из прибыли компании.', note: 'Часть прибыли акционерного общества, распределяемая между акционерами.' },
-        { subject: 'Бурятская культура', text: 'Традиционная поперечная флейта бурят и монголов, знаменитая техникой игры с круговым дыханием. Назовите инструмент.', answer: 'Лимбэ', hint: 'Пять букв, начинается на «л».', note: 'Лимбэ позволяет вести непрерывную мелодию без пауз на вдох.' }
+        { subject: 'История', text: 'В 1709 году по указу Петра I отлили серебряную «награду» весом около 5 кг с изображением 30 сребреников. Для кого предназначался этот «Орден Иуды»?', answer: 'Гетман Иван Мазепа', hint: 'В 1708 году этот гетман перешёл на сторону шведского короля Карла XII.', note: 'Орден Иуды (1709) был изготовлен Петром I как клеймо за измену Мазепы.', pool: 'new' },
+        { subject: 'География', text: 'В пустыне Атакама дожди не идут десятилетиями, хотя она вытянута вдоль побережья Тихого океана. Как называется холодное океаническое течение у берегов Южной Америки, препятствующее образованию дождевых облаков?', answer: 'Перуанское течение (течение Гумбольдта)', hint: 'Одно название связано со страной к северу от Чили, другое — с немецким географом.', note: 'Холодная вода охлаждает приземный воздух и не даёт влаге конденсироваться.', pool: 'new' },
+        { subject: 'Литература', text: 'В романе М. Ю. Лермонтова «Герой нашего времени» автор намеренно нарушает хронологию событий. Назовите повесть романа, действие которой на самом деле происходит в жизни Печорина раньше остальных.', answer: 'Тамань', hint: 'В этой повести Печорин сталкивается с контрабандистами в приморском городке.', note: 'Хронология: Тамань → Княжна Мери → Фаталист/Бэла → Максим Максимыч.', pool: 'new' },
+        { subject: 'Русский язык', text: 'Правильно просклоняйте в творительном падеже (чем?) число 3 794.', answer: 'Тремя тысячами семьюстами девяноста четырьмя', hint: 'В сотнях склоняются обе части, а «девяносто» в косвенных падежах оканчивается на -а.', note: 'Норма: тремя тысячами семьюстами девяноста четырьмя.', pool: 'new' },
+        { subject: 'Биология', text: 'Ни клубника, ни малина ягодами не являются. А вот эти два знакомых плода — зелёный с одной крупной «косточкой» и жёлтый тропический на гигантской траве — настоящие ботанические ягоды. Назовите оба плода.', answer: 'Авокадо и банан', hint: 'Из первого готовят гуакамоле, второй ошибочно считают растущим на пальмах.', note: 'Авокадо — односемянная ягода, банан — многосемянная ягода.', pool: 'new' },
+        { subject: 'Математика', text: 'Сумма двух чисел равна 12, а их произведение равно 29. Найдите сумму квадратов этих чисел.', answer: '86', hint: 'Раскройте квадрат суммы (x + y)² и выразите x² + y².', note: 'x² + y² = 12² − 2·29 = 144 − 58 = 86.', pool: 'new' },
+        { subject: 'Физика', text: 'Два резистора сопротивлением 6 Ом и 3 Ом соединили параллельно и подключили к источнику напряжения 12 В. Какая суммарная сила тока протекает через источник? Обязательно укажите единицу измерения.', answer: '6 А', hint: 'Rобщ = (6·3)/(6+3) = 2 Ом; затем I = U / R.', note: 'Без единицы измерения не засчитывать. I = 12 / 2 = 6 А.', pool: 'new' },
+        { subject: 'Химия', text: 'При полном термическом разложении 50 г карбоната кальция (CaCO₃ → CaO + CO₂↑) выделяется углекислый газ. Найдите объём газа при н. у. (M(CaCO₃) = 100 г/моль, Vm = 22,4 л/моль). Обязательно укажите единицу измерения.', answer: '11,2 л', hint: 'n(CaCO₃) = 50 / 100 = 0,5 моль; столько же моль CO₂.', note: 'Без единицы измерения не засчитывать. V = 0,5 · 22,4 = 11,2 л.', pool: 'new' },
+        { subject: 'Искусство', text: 'На раме этой знаменитой антивоенной картины 1871 года с пирамидой из черепов художник написал: «Посвящается всем великим завоевателям — прошедшим, настоящим и будущим». Назовите художника и картину.', answer: 'Василий Верещагин, Апофеоз войны', hint: 'Русский художник-баталист, участник Туркестанских походов.', note: 'Хранится в Государственной Третьяковской галерее.', pool: 'new' },
+        { subject: 'Краеведение Бурятии', text: 'В 1956 году на Олимпиаде в Мельбурне этот уроженец Улан-Удэ стал первым советским олимпийским чемпионом по боксу. Назовите его имя и фамилию.', answer: 'Владимир Сафронов', hint: 'Завоевал золото в полулёгком весе в Мельбурне в 1956 году.', note: 'Владимир Константинович Сафронов.', pool: 'new' },
+        { subject: 'Финансовая грамотность', kind: 'anagram', scrambled: 'НИДВЕДИД', text: 'Расшифруйте финансовый термин и мысленно поясните, что он означает.', answer: 'ДИВИДЕНД', hint: 'Выплата акционерам из прибыли компании.', note: 'Часть прибыли акционерного общества, распределяемая между акционерами.', pool: 'new' },
+        { subject: 'Бурятская культура', text: 'Традиционная поперечная флейта бурят и монголов, знаменитая техникой игры с круговым дыханием. Назовите инструмент.', answer: 'Лимбэ', hint: 'Пять букв, начинается на «л».', note: 'Лимбэ позволяет вести непрерывную мелодию без пауз на вдох.', pool: 'new' }
       ],
       blitzes: [
         {
           subject: 'Общая эрудиция',
           anchor: 'ВЕКТОР',
+          pool: 'new',
           questions: [
-            { q: 'Какой прибор указывает направление на магнитный север?' , a: 'Компас' },
+            { q: 'Какой прибор указывает направление на магнитный север?', a: 'Компас' },
             { q: 'Как называется направленный отрезок в геометрии?', a: 'Вектор' },
             { q: 'Векторная физическая величина — произведение массы тела на его скорость?', a: 'Импульс' },
             { q: 'Какая сторона света противоположна востоку?', a: 'Запад' },
@@ -476,6 +539,7 @@ select option { background: var(--card); color: var(--text); }
         {
           subject: 'Общая эрудиция',
           anchor: 'ОГОНЬ',
+          pool: 'new',
           questions: [
             { q: 'Титан из греческой мифологии, похитивший огонь у богов и подаривший его людям?', a: 'Прометей' },
             { q: 'Символ главных спортивных игр современности, зажигаемый в Греции от солнечных лучей?', a: 'Олимпийский огонь' },
@@ -497,6 +561,7 @@ select option { background: var(--card); color: var(--text); }
         {
           title: 'Республики РФ',
           prompt: 'Укажите 7 субъектов РФ, имеющих официальный статус республики:',
+          pool: 'new',
           items: [
             { text: 'Карелия', isTrue: true }, { text: 'Приморье', isTrue: false },
             { text: 'Тыва', isTrue: true }, { text: 'Хакасия', isTrue: true },
@@ -509,6 +574,7 @@ select option { background: var(--card); color: var(--text); }
         {
           title: 'Полуострова',
           prompt: 'Укажите 7 географических объектов, являющихся полуостровами:',
+          pool: 'new',
           items: [
             { text: 'Индостан', isTrue: true }, { text: 'Сахалин', isTrue: false },
             { text: 'Таймыр', isTrue: true }, { text: 'Флорида', isTrue: true },
@@ -523,13 +589,32 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 3. DATABASE NORMALIZER & MERGER
+   * 3. DATABASE NORMALIZER & MERGER (WITH POOL SUPPORT)
    * ===================================================================== */
-  function extractFromAnyJson(raw) {
+  function extractFromAnyJson(raw, overridePool) {
     const out = { questions: [], blitzes: [], filters: [] };
     if (!raw || typeof raw !== 'object') return out;
 
-    const pushQ = (q, fallbackSubj) => {
+    const hasExplicitOverride = !!(overridePool && String(overridePool).trim());
+    let defaultPool = hasExplicitOverride ? normPool(overridePool) : 'new';
+
+    if (!hasExplicitOverride && !raw.pool) {
+      const metaSrc = (raw.meta && (raw.meta.source || raw.meta.type)) || '';
+      if (raw.source === 'repeat_hits' || raw.type === 'repeat_hits' || /repeat_hits/i.test(metaSrc)) {
+        defaultPool = 'hits';
+      }
+    } else if (!hasExplicitOverride && raw.pool) {
+      defaultPool = normPool(raw.pool);
+    }
+
+    const resolvePool = (itemPool, inheritedPool) => {
+      if (hasExplicitOverride) return normPool(overridePool);
+      if (itemPool) return normPool(itemPool);
+      if (inheritedPool) return normPool(inheritedPool);
+      return defaultPool;
+    };
+
+    const pushQ = (q, fallbackSubj, inheritedPool) => {
       if (!q || typeof q !== 'object') return;
       const text = String(q.text || q.q || '').trim();
       if (!text) return;
@@ -542,11 +627,12 @@ select option { background: var(--card); color: var(--text); }
         hint: String(q.hint || '').trim(),
         note: String(q.note || '').trim(),
         kind: q.kind === 'anagram' ? 'anagram' : 'text',
-        scrambled: String(q.scrambled || '').trim()
+        scrambled: String(q.scrambled || '').trim(),
+        pool: resolvePool(q.pool, inheritedPool)
       });
     };
 
-    const pushFilter = f => {
+    const pushFilter = (f, inheritedPool) => {
       if (!f || !Array.isArray(f.items) || !f.items.length) return;
       const prompt = String(f.prompt || f.title || 'Выберите 7 верных пунктов:').trim();
       out.filters.push({
@@ -554,17 +640,19 @@ select option { background: var(--card); color: var(--text); }
         title: String(f.title || 'Капитанский фильтр').trim(),
         prompt,
         items: f.items.map(it => ({ text: String(it.text || '').trim(), isTrue: !!it.isTrue })),
-        checkNote: String(f.checkNote || '').trim()
+        checkNote: String(f.checkNote || '').trim(),
+        pool: resolvePool(f.pool, inheritedPool)
       });
     };
 
-    const pushBlitz = b => {
+    const pushBlitz = (b, inheritedPool) => {
       if (!b || !Array.isArray(b.questions) || !b.questions.length) return;
       const anchor = String(b.anchor || b.subject || 'БЛИЦ').trim();
       out.blitzes.push({
         id: hashId('b', anchor + '|' + (b.questions[0].q || b.questions[0].text || '')),
         subject: String(b.subject || 'Общая эрудиция').trim(),
         anchor,
+        pool: resolvePool(b.pool, inheritedPool),
         questions: b.questions.map(x => ({
           q: String(x.q || x.text || '').trim(),
           a: String(x.a || x.answer || '').trim(),
@@ -575,18 +663,19 @@ select option { background: var(--card); color: var(--text); }
 
     const pushPack = pk => {
       if (!pk || typeof pk !== 'object') return;
-      (pk.filters || []).forEach(pushFilter);
-      (pk.subjects || []).forEach(s => pushQ(s, s.subject));
-      (pk.special || []).forEach(sp => pushQ(sp, sp.category));
-      (pk.blitzes || []).forEach(pushBlitz);
+      const pkPool = pk.pool || null;
+      (pk.filters || []).forEach(f => pushFilter(f, pkPool));
+      (pk.subjects || []).forEach(s => pushQ(s, s.subject, pkPool));
+      (pk.special || []).forEach(sp => pushQ(sp, sp.category, pkPool));
+      (pk.blitzes || []).forEach(b => pushBlitz(b, pkPool));
     };
 
     if (Array.isArray(raw)) {
       raw.forEach(item => {
-        if (item && item.questions) pushBlitz(item);
-        else if (item && item.items && item.prompt) pushFilter(item);
+        if (item && item.questions) pushBlitz(item, null);
+        else if (item && item.items && item.prompt) pushFilter(item, null);
         else if (item && item.subjects && item.filters) pushPack(item);
-        else pushQ(item);
+        else pushQ(item, null, null);
       });
       return out;
     }
@@ -595,18 +684,19 @@ select option { background: var(--card); color: var(--text); }
     if (Array.isArray(raw.subjects) && Array.isArray(raw.filters)) {
       pushPack(raw);
     } else {
-      if (Array.isArray(raw.filters)) raw.filters.forEach(pushFilter);
-      if (Array.isArray(raw.blitzes)) raw.blitzes.forEach(pushBlitz);
-      if (Array.isArray(raw.questions)) raw.questions.forEach(q => pushQ(q));
+      if (Array.isArray(raw.filters)) raw.filters.forEach(f => pushFilter(f, raw.pool || null));
+      if (Array.isArray(raw.blitzes)) raw.blitzes.forEach(b => pushBlitz(b, raw.pool || null));
+      if (Array.isArray(raw.questions)) raw.questions.forEach(q => pushQ(q, null, raw.pool || null));
     }
 
     if (raw.archive) {
       if (Array.isArray(raw.archive)) {
-        raw.archive.forEach(q => pushQ(q));
+        raw.archive.forEach(q => pushQ(q, null, raw.pool || null));
       } else {
-        (raw.archive.filters || []).forEach(pushFilter);
-        (raw.archive.blitzes || []).forEach(pushBlitz);
-        (raw.archive.questions || []).forEach(q => pushQ(q));
+        const archPool = raw.archive.pool || raw.pool || null;
+        (raw.archive.filters || []).forEach(f => pushFilter(f, archPool));
+        (raw.archive.blitzes || []).forEach(b => pushBlitz(b, archPool));
+        (raw.archive.questions || []).forEach(q => pushQ(q, null, archPool));
       }
     }
     return out;
@@ -618,9 +708,10 @@ select option { background: var(--card); color: var(--text); }
     const bMap = new Map();
     dbs.forEach(db => {
       if (!db) return;
-      (db.questions || []).forEach(q => { if (!qMap.has(q.id)) qMap.set(q.id, q); });
-      (db.filters || []).forEach(f => { if (!fMap.has(f.id)) fMap.set(f.id, f); });
-      (db.blitzes || []).forEach(b => { if (!bMap.has(b.id)) bMap.set(b.id, b); });
+      // Later sources overwrite earlier matching IDs (demo -> online -> custom)
+      (db.questions || []).forEach(q => { qMap.set(q.id, q); });
+      (db.filters || []).forEach(f => { fMap.set(f.id, f); });
+      (db.blitzes || []).forEach(b => { bMap.set(b.id, b); });
     });
     return {
       questions: [...qMap.values()],
@@ -635,6 +726,7 @@ select option { background: var(--card); color: var(--text); }
   function defaultUser() {
     return {
       theme: 'dark',
+      pool: 'new',
       mistakes: {}, // { [qId]: { streak: 0, addedAt: ts } }
       stats: {}, // { [topic]: { sessions?: 0, solved: 0, ok: 0, timeSum: 0 } }
       daily: {} // { 'YYYY-MM-DD': count }
@@ -643,6 +735,7 @@ select option { background: var(--card); color: var(--text); }
 
   const APP = {
     nav: 'train', // 'train' | 'mistakes' | 'stats' | 'base'
+    pool: 'new', // active view pool ('new' | 'real_2026' | 'hits' | 'all')
     dbStatus: 'Демо-база',
     onlineLoaded: false,
     onlineRaw: null,
@@ -653,6 +746,7 @@ select option { background: var(--card); color: var(--text); }
     session: null,
     timerId: null,
     importMode: 'add',
+    importPool: '',
     resetStatsStep: false
   };
 
@@ -665,8 +759,10 @@ select option { background: var(--card); color: var(--text); }
         if (!APP.user.mistakes) APP.user.mistakes = {};
         if (!APP.user.stats) APP.user.stats = {};
         if (!APP.user.daily) APP.user.daily = {};
+        APP.user.pool = getPoolFilterValue(APP.user.pool || 'new');
       }
     } catch (e) {}
+    APP.pool = getPoolFilterValue(APP.user.pool || 'new');
     document.body.classList.toggle('light', APP.user.theme === 'light');
     $('btnTheme').textContent = APP.user.theme === 'light' ? '🌙' : '☀️';
   }
@@ -698,7 +794,13 @@ select option { background: var(--card); color: var(--text); }
       parts.push(extractFromAnyJson(getDemoRaw()));
       if (APP.onlineRaw) parts.push(extractFromAnyJson(APP.onlineRaw));
     }
-    APP.customStore.items.forEach(r => parts.push(extractFromAnyJson(r)));
+    APP.customStore.items.forEach(entry => {
+      if (entry && entry.__vpWrap) {
+        parts.push(extractFromAnyJson(entry.raw, entry.poolOverride || ''));
+      } else {
+        parts.push(extractFromAnyJson(entry, ''));
+      }
+    });
     APP.db = mergeDB(...parts);
   }
 
@@ -918,6 +1020,11 @@ select option { background: var(--card); color: var(--text); }
     return '<span class="pill ' + cls + ' tabular">' + pct + '%</span>';
   }
 
+  function shouldShowPoolBadge(itemPool) {
+    const np = normPool(itemPool);
+    return APP.pool === 'all' || np === 'real_2026' || np === 'hits';
+  }
+
   function render() {
     updateMistakeBadge();
     document.querySelectorAll('.nav-btn').forEach(b => {
@@ -943,7 +1050,11 @@ select option { background: var(--card); color: var(--text); }
    * 8. TAB 1: ТРЕНИРОВКА
    * ===================================================================== */
   function renderTrainTab() {
-    const qs = APP.db.questions;
+    const pdb = getPoolDB(APP.pool);
+    const qs = pdb.questions;
+    const totalInPool = qs.length + pdb.blitzes.length + pdb.filters.length;
+    const curPoolMeta = POOL_META[APP.pool] || POOL_META.new;
+
     const counts = {};
     qs.forEach(q => { counts[q.subject] = (counts[q.subject] || 0) + 1; });
 
@@ -951,10 +1062,29 @@ select option { background: var(--card); color: var(--text); }
     if (APP.hw) {
       hwHtml = '<div class="card box-hw">'
         + '<div class="row-between"><span class="pill pill-blue">Задание по ссылке</span>'
-        + '<button class="btn-sm" id="btnDismissHw" style="border:none;background:transparent">✕</button></div>'
+        + '<button class="btn-sm" id="btnDismissHw" aria-label="Скрыть задание" style="border:none;background:transparent">✕</button></div>'
         + '<div class="fw7" style="font-size:16px;margin:8px 0 4px">' + esc(APP.hw.label) + '</div>'
         + '<div class="sm muted" style="margin-bottom:12px">' + esc(APP.hw.desc) + '</div>'
         + '<button class="btn btn-primary btn-full" id="btnStartHw">Начать задание</button>'
+        + '</div>';
+    }
+
+    const poolSwitcherHtml = '<div class="seg-4" role="tablist" aria-label="Выбор пула вопросов">'
+      + POOL_ORDER.map(pid => {
+        const meta = POOL_META[pid];
+        const cnt = countPoolTotal(pid);
+        return '<button class="pool-btn ' + (APP.pool === pid ? 'active' : '') + '" data-setpool="' + pid + '" aria-label="Пул ' + esc(meta.label) + '">'
+          + '<span>' + esc(meta.label) + '</span>'
+          + '<span class="pc tabular">' + cnt + '</span>'
+          + '</button>';
+      }).join('')
+      + '</div>';
+
+    let emptyPoolHtml = '';
+    if (totalInPool === 0) {
+      emptyPoolHtml = '<div class="card stack" style="text-align:center;padding:22px 16px">'
+        + '<div class="sm muted">В пуле «' + esc(curPoolMeta.label) + '» пока нет карточек. Импортируйте JSON во вкладке «База» или переключите пул.</div>'
+        + '<button class="btn btn-sm btn-primary" id="btnShowAllPools" style="align-self:center">Показать все пулы</button>'
         + '</div>';
     }
 
@@ -971,19 +1101,21 @@ select option { background: var(--card); color: var(--text); }
       }).join('');
 
     $('appMain').innerHTML = hwHtml
+      + poolSwitcherHtml
+      + emptyPoolHtml
       + '<div class="stack">'
       + '<button class="quick-card" id="btnQuickBlitz">'
       + '<div class="row" style="flex-wrap:nowrap"><div class="quick-icon" style="background:var(--amber-bg);color:var(--amber)">⚡</div>'
-      + '<div><div class="fw7">⚡ Блицы</div><div class="xs muted">13 вопросов · 60с · пропуск с возвратом · ' + APP.db.blitzes.length + ' шт.</div></div></div>'
+      + '<div><div class="fw7">⚡ Блицы</div><div class="xs muted">13 вопросов · 60с · пропуск с возвратом · ' + pdb.blitzes.length + ' шт.</div></div></div>'
       + (accPill('Блицы') || '<span class="muted">›</span>')
       + '</button>'
       + '<button class="quick-card" id="btnQuickFilter">'
       + '<div class="row" style="flex-wrap:nowrap"><div class="quick-icon" style="background:var(--blue-bg);color:var(--blue)">🎯</div>'
-      + '<div><div class="fw7">🎯 Капитанский фильтр</div><div class="xs muted">Выбрать 7 из 10 · таймер 30с · ' + APP.db.filters.length + ' шт.</div></div></div>'
+      + '<div><div class="fw7">🎯 Капитанский фильтр</div><div class="xs muted">Выбрать 7 из 10 · таймер 30с · ' + pdb.filters.length + ' шт.</div></div></div>'
       + (accPill('Капитанский фильтр') || '<span class="muted">›</span>')
       + '</button>'
       + '</div>'
-      + '<div class="sm fw6 muted" style="padding:4px 2px 0">Предметы и спецтемы</div>'
+      + '<div class="sm fw6 muted" style="padding:4px 2px 0">Предметы и спецтемы · ' + esc(curPoolMeta.label) + '</div>'
       + '<div class="grid-2">' + tilesHtml + '</div>';
 
     if (APP.hw) {
@@ -991,14 +1123,33 @@ select option { background: var(--card); color: var(--text); }
       $('btnStartHw').onclick = () => launchHomework(APP.hw);
     }
 
+    document.querySelectorAll('[data-setpool]').forEach(btn => {
+      btn.onclick = () => {
+        const p = getPoolFilterValue(btn.dataset.setpool);
+        APP.pool = p;
+        APP.user.pool = p;
+        saveUser();
+        render();
+      };
+    });
+
+    if ($('btnShowAllPools')) {
+      $('btnShowAllPools').onclick = () => {
+        APP.pool = 'all';
+        APP.user.pool = 'all';
+        saveUser();
+        render();
+      };
+    }
+
     $('btnQuickBlitz').onclick = () => {
-      const list = APP.db.blitzes;
-      if (!list.length) { toast('Нет блицев в базе'); return; }
+      const list = pdb.blitzes;
+      if (!list.length) { toast('В этом пуле нет блицев'); return; }
       openSheet(
         '<div class="fw7" style="font-size:17px;margin-bottom:12px">⚡ Выберите блиц</div>'
         + '<div class="stack">'
         + '<button class="btn btn-primary btn-full" id="shRandBlitz">🎲 Случайный блиц</button>'
-        + list.map((b, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickb="' + i + '"><span>«' + esc(b.anchor) + '»</span><span class="xs muted">' + esc(b.subject) + ' · ' + b.questions.length + '</span></button>').join('')
+        + list.map((b, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickb="' + i + '"><span class="row" style="gap:6px"><span>«' + esc(b.anchor) + '»</span>' + (shouldShowPoolBadge(b.pool) ? poolBadge(b.pool) : '') + '</span><span class="xs muted">' + esc(b.subject) + ' · ' + b.questions.length + '</span></button>').join('')
         + '</div>'
       );
       $('shRandBlitz').onclick = () => { closeSheet(); startBlitzSession(list[Math.floor(Math.random() * list.length)]); };
@@ -1008,13 +1159,13 @@ select option { background: var(--card); color: var(--text); }
     };
 
     $('btnQuickFilter').onclick = () => {
-      const list = APP.db.filters;
-      if (!list.length) { toast('Нет фильтров в базе'); return; }
+      const list = pdb.filters;
+      if (!list.length) { toast('В этом пуле нет фильтров'); return; }
       openSheet(
         '<div class="fw7" style="font-size:17px;margin-bottom:12px">🎯 Капитанский фильтр</div>'
         + '<div class="stack">'
         + '<button class="btn btn-primary btn-full" id="shRandFilt">🎲 Случайный фильтр</button>'
-        + list.map((f, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickf="' + i + '"><span>' + esc(f.title) + '</span><span class="xs muted">7 из 10</span></button>').join('')
+        + list.map((f, i) => '<button class="btn btn-full" style="justify-content:space-between" data-pickf="' + i + '"><span class="row" style="gap:6px"><span>' + esc(f.title) + '</span>' + (shouldShowPoolBadge(f.pool) ? poolBadge(f.pool) : '') + '</span><span class="xs muted">7 из 10</span></button>').join('')
         + '</div>'
       );
       $('shRandFilt').onclick = () => { closeSheet(); startFilterSession([list[Math.floor(Math.random() * list.length)]]); };
@@ -1029,7 +1180,9 @@ select option { background: var(--card); color: var(--text); }
   }
 
   function openSubjectSheet(topic) {
-    const items = topic === 'Микс' ? APP.db.questions : APP.db.questions.filter(q => q.subject === topic);
+    const pdb = getPoolDB(APP.pool);
+    const items = topic === 'Микс' ? pdb.questions : pdb.questions.filter(q => q.subject === topic);
+    const poolLabel = (POOL_META[APP.pool] || POOL_META.new).label;
     let selCount = Math.min(10, items.length);
 
     function drawSheet() {
@@ -1037,7 +1190,7 @@ select option { background: var(--card); color: var(--text); }
       openSheet(
         '<div class="row-between" style="margin-bottom:12px">'
         + '<div><div class="fw7" style="font-size:17px">' + esc(topic) + '</div>'
-        + '<div class="xs muted">Доступно вопросов: ' + items.length + '</div></div>'
+        + '<div class="xs muted">Пул: ' + esc(poolLabel) + ' · Доступно вопросов: ' + items.length + '</div></div>'
         + accPill(topic)
         + '</div>'
         + '<div class="xs muted fw6" style="margin-bottom:8px">Количество вопросов</div>'
@@ -1146,6 +1299,7 @@ select option { background: var(--card); color: var(--text); }
       + '<div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>'
       + '<div class="row">'
       + '<span class="pill pill-muted">' + esc(item.subject) + '</span>'
+      + (shouldShowPoolBadge(item.pool) ? poolBadge(item.pool) : '')
       + (isRepeat ? '<span class="pill pill-amber">↻ Повтор пропущенного</span>' : '')
       + (ses.isMistakes && mInfo ? '<span class="pill pill-blue">Серия: ' + mInfo.streak + '/2</span>' : '')
       + '</div>'
@@ -1215,6 +1369,7 @@ select option { background: var(--card); color: var(--text); }
     if (ses.blitzIntro) {
       main.innerHTML = '<div class="card stack" style="text-align:center;padding:28px 18px">'
         + '<div class="xs muted fw6" style="text-transform:uppercase;letter-spacing:0.1em">Слово-якорь блица · ' + esc(bl.subject) + '</div>'
+        + (shouldShowPoolBadge(bl.pool) ? '<div style="margin-top:4px">' + poolBadge(bl.pool) + '</div>' : '')
         + '<div class="fw7" style="font-size:36px;color:var(--amber);margin:6px 0">«' + esc(bl.anchor) + '»</div>'
         + '<div class="sm muted">' + bl.questions.length + ' вопросов · пропуск возвращает вопрос в конец</div>'
         + '<button class="btn btn-primary btn-full" id="btnStartBlitz" style="margin-top:10px">Начать блиц (60с)</button>'
@@ -1380,6 +1535,7 @@ select option { background: var(--card); color: var(--text); }
       + '<span class="pill pill-emerald tabular" id="guideLbl">30с</span>'
       + '</div>'
       + '<div class="guide-bar"><div class="guide-fill" id="guideFill" style="width:100%"></div></div>'
+      + (shouldShowPoolBadge(f.pool) ? '<div style="margin-bottom:8px">' + poolBadge(f.pool) + '</div>' : '')
       + '<div class="fw6" style="margin-bottom:12px">' + esc(f.prompt) + '</div>'
       + '<div class="stack" style="gap:8px">' + optsHtml + '</div>'
       + resHtml
@@ -1412,7 +1568,7 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 10. TAB 2: ОШИБКИ
+   * 10. TAB 2: ОШИБКИ (ВСЕГДА ПО ВСЕМ ПУЛАМ)
    * ===================================================================== */
   function renderMistakesTab() {
     const items = getActiveMistakeItems();
@@ -1428,7 +1584,7 @@ select option { background: var(--card); color: var(--text); }
     const listHtml = items.map(q => {
       const st = APP.user.mistakes[q.id] || { streak: 0 };
       return '<div class="card card-tight stack" style="gap:6px">'
-        + '<div class="row-between"><span class="pill pill-muted">' + esc(q.subject) + '</span>'
+        + '<div class="row-between"><span class="row" style="gap:6px"><span class="pill pill-muted">' + esc(q.subject) + '</span>' + (normPool(q.pool) !== 'new' ? poolBadge(q.pool) : '') + '</span>'
         + '<span class="pill pill-blue tabular">Серия: ' + st.streak + '/2</span></div>'
         + '<div class="sm">' + esc(q.text) + '</div>'
         + '<div class="row-between" style="margin-top:4px">'
@@ -1524,9 +1680,34 @@ select option { background: var(--card); color: var(--text); }
     document.querySelectorAll('[data-boost]').forEach(b => {
       b.onclick = () => {
         const name = b.dataset.boost;
-        if (name === 'Блицы') startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
-        else if (name === 'Капитанский фильтр') startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
-        else startQuestionSession(name, APP.db.questions.filter(q => q.subject === name), { count: 10 });
+        const pdb = getPoolDB(APP.pool);
+        if (name === 'Блицы') {
+          let list = pdb.blitzes;
+          if (!list.length && APP.db.blitzes.length) {
+            list = APP.db.blitzes;
+            toast('В текущем пуле нет карточек — открыто из всех пулов');
+          }
+          if (!list.length) { toast('Нет блицев в базе'); return; }
+          startBlitzSession(list[Math.floor(Math.random() * list.length)]);
+        } else if (name === 'Капитанский фильтр') {
+          let list = pdb.filters;
+          if (!list.length && APP.db.filters.length) {
+            list = APP.db.filters;
+            toast('В текущем пуле нет карточек — открыто из всех пулов');
+          }
+          if (!list.length) { toast('Нет фильтров в базе'); return; }
+          startFilterSession([list[Math.floor(Math.random() * list.length)]]);
+        } else {
+          let list = pdb.questions.filter(q => q.subject === name);
+          if (!list.length) {
+            const fallback = APP.db.questions.filter(q => q.subject === name);
+            if (fallback.length) {
+              list = fallback;
+              toast('В текущем пуле нет карточек — открыто из всех пулов');
+            }
+          }
+          startQuestionSession(name, list, { count: 10 });
+        }
       };
     });
 
@@ -1548,11 +1729,17 @@ select option { background: var(--card); color: var(--text); }
   }
 
   /* =====================================================================
-   * 12. TAB 4: БАЗА И ГЕНЕРАТОР ССЫЛОК
+   * 12. TAB 4: БАЗА, ПУЛЫ И ГЕНЕРАТОР ССЫЛОК
    * ===================================================================== */
   function renderBaseTab() {
     const db = APP.db;
     const subjOpts = SUBJECTS_LIST.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
+    const pNew = getPoolDB('new');
+    const pReal = getPoolDB('real_2026');
+    const pHits = getPoolDB('hits');
+    const cntNew = pNew.questions.length + pNew.blitzes.length + pNew.filters.length;
+    const cntReal = pReal.questions.length + pReal.blitzes.length + pReal.filters.length;
+    const cntHits = pHits.questions.length + pHits.blitzes.length + pHits.filters.length;
 
     $('appMain').innerHTML = '<div class="card stack">'
       + '<div class="row-between"><div class="fw7">Загруженная база</div>'
@@ -1562,11 +1749,23 @@ select option { background: var(--card); color: var(--text); }
       + '<span class="pill pill-muted tabular">Блицев: ' + db.blitzes.length + '</span>'
       + '<span class="pill pill-muted tabular">Фильтров: ' + db.filters.length + '</span>'
       + '</div>'
+      + '<div class="row">'
+      + '<span class="pill pill-muted tabular" title="Вопр: ' + pNew.questions.length + ', блиц: ' + pNew.blitzes.length + ', фильтр: ' + pNew.filters.length + '">Новые: ' + cntNew + '</span>'
+      + '<span class="pill pill-blue tabular" title="Вопр: ' + pReal.questions.length + ', блиц: ' + pReal.blitzes.length + ', фильтр: ' + pReal.filters.length + '">2025–26: ' + cntReal + '</span>'
+      + '<span class="pill pill-amber tabular" title="Вопр: ' + pHits.questions.length + ', блиц: ' + pHits.blitzes.length + ', фильтр: ' + pHits.filters.length + '">Классика: ' + cntHits + '</span>'
+      + '</div>'
       + '<div class="xs muted fw6" style="margin-top:4px">Режим загрузки JSON</div>'
       + '<div class="seg">'
       + '<button class="seg-btn ' + (APP.importMode === 'add' ? 'active' : '') + '" id="segAdd">Добавить к текущей</button>'
       + '<button class="seg-btn ' + (APP.importMode === 'replace' ? 'active' : '') + '" id="segRep">Заменить базу</button>'
       + '</div>'
+      + '<div class="xs muted fw6" style="margin-top:2px">Пул при импорте JSON</div>'
+      + '<select id="impPoolSel" aria-label="Пул при импорте JSON">'
+      + '<option value="" ' + (APP.importPool === '' ? 'selected' : '') + '>Авто (из файла; без метки → Новые)</option>'
+      + '<option value="new" ' + (APP.importPool === 'new' ? 'selected' : '') + '>Новые (new)</option>'
+      + '<option value="real_2026" ' + (APP.importPool === 'real_2026' ? 'selected' : '') + '>Реальные 2025–26 (real_2026)</option>'
+      + '<option value="hits" ' + (APP.importPool === 'hits' ? 'selected' : '') + '>Классика / repeat_hits (hits)</option>'
+      + '</select>'
       + '<button class="btn btn-primary btn-full" id="btnUploadJson">📂 Загрузить .json файл</button>'
       + '<input type="file" id="inpJsonFile" accept=".json,application/json" hidden>'
       + '<div class="grid-2">'
@@ -1576,14 +1775,21 @@ select option { background: var(--card); color: var(--text); }
 
       + '<div class="card stack">'
       + '<div class="fw7">🔗 Генератор ссылки-задания</div>'
-      + '<div class="xs muted">Отправьте ссылку команде — откроется сразу выбранный режим.</div>'
-      + '<select id="hwModeSel">'
+      + '<div class="xs muted">Отправьте ссылку команде — откроется сразу выбранный режим и пул.</div>'
+      + '<select id="hwModeSel" aria-label="Режим ссылки-задания">'
       + '<option value="subject">Конкретный предмет</option>'
       + '<option value="blitz">Случайный блиц</option>'
       + '<option value="filter">Капитанский фильтр</option>'
+      + '<option value="pool">Весь пул / микс</option>'
       + '</select>'
-      + '<select id="hwSubjSel">' + subjOpts + '</select>'
-      + '<select id="hwCountSel">'
+      + '<select id="hwPoolSel" aria-label="Пул ссылки-задания">'
+      + '<option value="new" selected>Новые (new)</option>'
+      + '<option value="real_2026">2025–26 (real_2026)</option>'
+      + '<option value="hits">Классика (hits)</option>'
+      + '<option value="all">Все пулы (all)</option>'
+      + '</select>'
+      + '<select id="hwSubjSel" aria-label="Предмет ссылки-задания">' + subjOpts + '</select>'
+      + '<select id="hwCountSel" aria-label="Количество вопросов">'
       + '<option value="5">5 вопросов</option>'
       + '<option value="10" selected>10 вопросов</option>'
       + '<option value="20">20 вопросов</option>'
@@ -1593,31 +1799,42 @@ select option { background: var(--card); color: var(--text); }
 
     $('segAdd').onclick = () => { APP.importMode = 'add'; render(); };
     $('segRep').onclick = () => { APP.importMode = 'replace'; render(); };
+    $('impPoolSel').onchange = e => { APP.importPool = e.target.value; };
 
     $('btnUploadJson').onclick = () => $('inpJsonFile').click();
     $('inpJsonFile').onchange = e => {
       const f = e.target.files[0];
       if (!f) return;
+      const fileName = f.name || '';
       const r = new FileReader();
       r.onload = () => {
         try {
           const parsed = JSON.parse(r.result);
-          const ext = extractFromAnyJson(parsed);
+          let poolOverride = APP.importPool || '';
+          let autoHitNote = false;
+          if (!poolOverride && /repeat_hits/i.test(fileName)) {
+            poolOverride = 'hits';
+            autoHitNote = true;
+          }
+          const ext = extractFromAnyJson(parsed, poolOverride);
           const tot = ext.questions.length + ext.blitzes.length + ext.filters.length;
           if (!tot) { toast('В файле не найдено вопросов, блицев или фильтров'); return; }
+          const wrapped = { __vpWrap: true, raw: parsed, poolOverride, filename: fileName };
           if (APP.importMode === 'replace') {
-            APP.customStore = { mode: 'replace', items: [parsed] };
+            APP.customStore = { mode: 'replace', items: [wrapped] };
             APP.dbStatus = 'Локальный JSON (заменено)';
           } else {
-            APP.customStore.items.push(parsed);
+            APP.customStore.items.push(wrapped);
             APP.dbStatus = APP.onlineLoaded ? 'Онлайн + локальный JSON' : 'Демо + локальный JSON';
           }
           saveCustomStore();
           rebuildDB();
           render();
-          toast('Загружено: вопр. ' + ext.questions.length + ', блиц. ' + ext.blitzes.length + ', фильтр. ' + ext.filters.length);
+          toast('Загружено: вопр. ' + ext.questions.length + ', блиц. ' + ext.blitzes.length + ', фильтр. ' + ext.filters.length + (autoHitNote ? ' (пул: Классика)' : ''));
         } catch (err) {
           toast('Ошибка JSON: ' + err.message);
+        } finally {
+          e.target.value = '';
         }
       };
       r.readAsText(f, 'utf-8');
@@ -1647,6 +1864,7 @@ select option { background: var(--card); color: var(--text); }
     };
 
     const modeSel = $('hwModeSel');
+    const poolSel = $('hwPoolSel');
     const subjSel = $('hwSubjSel');
     const cntSel = $('hwCountSel');
     const syncHwFields = () => {
@@ -1659,11 +1877,14 @@ select option { background: var(--card); color: var(--text); }
 
     $('btnCopyHwLink').onclick = () => {
       const base = window.location.href.split('?')[0].split('#')[0];
+      const poolVal = poolSel.value || 'new';
       let url = base;
       if (modeSel.value === 'subject') {
-        url += '?subject=' + encodeURIComponent(subjSel.value) + '&count=' + encodeURIComponent(cntSel.value);
+        url += '?subject=' + encodeURIComponent(subjSel.value) + '&count=' + encodeURIComponent(cntSel.value) + '&pool=' + encodeURIComponent(poolVal);
+      } else if (modeSel.value === 'pool') {
+        url += '?pool=' + encodeURIComponent(poolVal);
       } else {
-        url += '?mode=' + encodeURIComponent(modeSel.value);
+        url += '?mode=' + encodeURIComponent(modeSel.value) + '&pool=' + encodeURIComponent(poolVal);
       }
       copyText(url);
     };
@@ -1678,25 +1899,45 @@ select option { background: var(--card); color: var(--text); }
       const mode = p.get('mode');
       const subject = p.get('subject') || p.get('topic') || '';
       const count = parseInt(p.get('count') || '10', 10) || 10;
+      const hasPoolParam = p.has('pool');
+      const pool = hasPoolParam ? getPoolFilterValue(p.get('pool')) : 'new';
+      const poolLabel = (POOL_META[pool] || POOL_META.new).label;
+
+      if (hasPoolParam) {
+        APP.pool = pool;
+      }
 
       if (subject) {
         const norm = normSubj(subject);
-        APP.hw = { mode: 'subject', subject: norm, count, label: 'Предмет: ' + norm, desc: count + ' вопросов · Соло-тренировка' };
+        APP.hw = { mode: 'subject', subject: norm, count, pool, label: 'Предмет: ' + norm, desc: count + ' вопросов · Пул: ' + poolLabel + ' · Соло-тренировка' };
       } else if (mode === 'blitz') {
-        APP.hw = { mode: 'blitz', label: 'Случайный блиц', desc: '13 вопросов · 60 секунд' };
+        APP.hw = { mode: 'blitz', pool, label: 'Случайный блиц', desc: '13 вопросов · 60 секунд · Пул: ' + poolLabel };
       } else if (mode === 'filter') {
-        APP.hw = { mode: 'filter', label: 'Капитанский фильтр', desc: 'Выбрать 7 верных пунктов из 10' };
+        APP.hw = { mode: 'filter', pool, label: 'Капитанский фильтр', desc: 'Выбрать 7 верных пунктов из 10 · Пул: ' + poolLabel };
+      } else if (hasPoolParam) {
+        const avail = getPoolDB(pool).questions.length;
+        APP.hw = { mode: 'mix', pool, count: Math.min(10, avail || 10), label: 'Пул: ' + poolLabel, desc: 'Доступно вопросов: ' + avail + ' · Микс до 10 вопросов' };
       }
     } catch (e) {}
   }
 
   function launchHomework(hw) {
+    const pdb = getPoolDB(hw.pool || 'new');
+    const poolLabel = (POOL_META[hw.pool || 'new'] || POOL_META.new).label;
     if (hw.mode === 'subject') {
-      startQuestionSession(hw.subject, APP.db.questions.filter(q => q.subject === hw.subject), { count: hw.count });
+      const items = pdb.questions.filter(q => q.subject === hw.subject);
+      if (!items.length) { toast('В пуле «' + poolLabel + '» нет вопросов по теме «' + hw.subject + '»'); return; }
+      startQuestionSession(hw.subject, items, { count: hw.count });
     } else if (hw.mode === 'blitz') {
-      startBlitzSession(APP.db.blitzes[Math.floor(Math.random() * APP.db.blitzes.length)]);
+      if (!pdb.blitzes.length) { toast('В пуле «' + poolLabel + '» нет блицев'); return; }
+      startBlitzSession(pdb.blitzes[Math.floor(Math.random() * pdb.blitzes.length)]);
     } else if (hw.mode === 'filter') {
-      startFilterSession([APP.db.filters[Math.floor(Math.random() * APP.db.filters.length)]]);
+      if (!pdb.filters.length) { toast('В пуле «' + poolLabel + '» нет фильтров'); return; }
+      startFilterSession([pdb.filters[Math.floor(Math.random() * pdb.filters.length)]]);
+    } else if (hw.mode === 'mix') {
+      if (!pdb.questions.length) { toast('В пуле «' + poolLabel + '» пока нет вопросов'); return; }
+      const cnt = Math.min(10, pdb.questions.length);
+      startQuestionSession('Пул: ' + poolLabel, pdb.questions, { count: cnt });
     }
   }
 
@@ -1711,6 +1952,12 @@ select option { background: var(--card); color: var(--text); }
         APP.dbStatus = 'Общая база database.json';
       }
       rebuildDB();
+      if (APP.hw && APP.hw.mode === 'mix') {
+        const avail = getPoolDB(APP.hw.pool).questions.length;
+        const poolLabel = (POOL_META[APP.hw.pool] || POOL_META.new).label;
+        APP.hw.count = Math.min(10, avail || 10);
+        APP.hw.desc = 'Доступно вопросов: ' + avail + ' · Микс до 10 вопросов';
+      }
       render();
     } catch (e) {
       // Локальный запуск или нет файла — тихо остаёмся на демо-базе
